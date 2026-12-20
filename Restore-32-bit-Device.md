@@ -1,84 +1,84 @@
-- The procedure will be depending on your usage, operating system, and iOS device. Make sure that your setup is supported by the script. See the README for details.
-- **You do NOT need blobs for iOS 8.4.1/6.1.3**, the script will get them for you.
-- The restore will ERASE ALL DATA on your iOS device. Backup your data before proceeding.
-- Make sure to have free space on your PC/Mac for the IPSW files.
-- Do not rename the IPSW firmwares from their default names.
-- If your device is not on the latest iOS version, I recommend [saving onboard blobs first](Saving-onboard-SHSH-blobs-of-current-iOS-version) before continuing.
-- "A6(X)" refers to iPhone 5 and iPad 4.
-- "A5(X)" refers to iPhone 4S, iPad 2, iPad 3, iPad mini 1, and iPod touch 5th gen.
-- If the option has "jailbroken", [jailbreak your device first](Jailbreaking). If not, jailbreaking is not required.
-- If the script always fails to detect your device, try rebooting your PC/Mac.
+- Порядок действий зависит от того, что вы собираетесь делать, от вашей операционной системы и iOS-устройства. Убедитесь, что ваша конфигурация поддерживается скриптом. Подробности см. в README.
+- **Блобы для iOS 8.4.1/6.1.3 вам НЕ нужны**, скрипт получит их за вас.
+- Восстановление СОТРЁТ ВСЕ ДАННЫЕ на вашем iOS-устройстве. Перед продолжением сделайте резервную копию данных.
+- Убедитесь, что на вашем ПК/Mac достаточно свободного места для IPSW-файлов.
+- Не переименовывайте IPSW-прошивки — оставляйте их имена по умолчанию.
+- Если на вашем устройстве установлена не последняя версия iOS, я рекомендую перед продолжением [сначала сохранить onboard-блобы](Saving-onboard-SHSH-blobs-of-current-iOS-version).
+- «A6(X)» означает iPhone 5 и iPad 4.
+- «A5(X)» означает iPhone 4S, iPad 2, iPad 3, iPad mini 1 и iPod touch 5-го поколения.
+- Если у опции указано «jailbroken», [сначала сделайте джейлбрейк вашего устройства](Jailbreaking). Если нет, джейлбрейк не требуется.
+- Если скрипт всё время не может обнаружить ваше устройство, попробуйте перезагрузить ПК/Mac.
 
 <details>
-<summary>For devices jailbroken with Pangu</summary>
+<summary>Для устройств с джейлбрейком Pangu</summary>
 
-- For devices using Pangu and jailbroken method, you need to install the [latest untether](https://github.com/LukeZGD/Legacy-iOS-Kit-Keys/releases/tag/untether) for your iOS version first before continuing.
+- Для устройств, использующих Pangu и метод с джейлбрейком, перед продолжением необходимо установить [последний untether](https://github.com/qwvexm/iOKit-Legacy-Keys/releases/tag/untether) для вашей версии iOS.
 
 </details>
 
 ---
 
-Please select your iOS device.
+Пожалуйста, выберите ваше iOS-устройство.
 
 <details>
-<summary>All devices, jailbroken on iOS 9 or lower</summary>
+<summary>Все устройства с джейлбрейком на iOS 9 или ниже</summary>
 
-- Note: If you used EverPwnage to jailbreak, you may start from the 4th step since OpenSSH is pre-installed (unless you disabled it)
+- Примечание: если вы использовали EverPwnage для джейлбрейка, можно начать с 4-го шага, так как OpenSSH предустановлен (если вы его не отключили)
 
-1. Open Cydia on your device, and wait for sources to refresh.
-    - If refreshing takes too long, remove the ultrasn0w and ZodTTD repos, force close Cydia, then open Cydia again.
-1. When it asks to upgrade, you can choose to not upgrade anything (Ignore), it is optional.
-1. Search for "OpenSSH" and install it.
-1. Plug in your device and start the script by running `restore.sh`
-1. When the main menu shows up, select Restore/Downgrade.
-1. Select your preferred option/iOS version.
-1. Download/select the IPSW(s) needed to continue.
-1. Select Start Restore.
-1. When prompted, [select your options](Restore-Downgrade) and follow on-screen instructions to put the device to kDFU/pwnDFU mode.
-1. After the restore process, your device should be successfully downgraded/restored to your selected target version.
+1. Откройте Cydia на вашем устройстве и дождитесь обновления источников.
+    - Если обновление занимает слишком много времени, удалите репозитории ultrasn0w и ZodTTD, принудительно закройте Cydia, затем снова откройте Cydia.
+1. Когда будет предложено обновиться, можно ничего не обновлять (Ignore), это необязательно.
+1. Найдите «OpenSSH» и установите его.
+1. Подключите устройство и запустите скрипт, выполнив `restore.sh`
+1. Когда появится главное меню, выберите Restore/Downgrade.
+1. Выберите нужную опцию/версию iOS.
+1. Скачайте/выберите IPSW, необходимые для продолжения.
+1. Выберите Start Restore.
+1. Когда появится запрос, [выберите свои опции](Restore-Downgrade) и следуйте инструкциям на экране, чтобы перевести устройство в режим kDFU/pwnDFU.
+1. После завершения процесса восстановления ваше устройство должно быть успешно понижено/восстановлено до выбранной целевой версии.
 
 </details>
 
 <details>
-<summary>A6(X) devices, jailbroken on iOS 10</summary>
+<summary>Устройства A6(X) с джейлбрейком на iOS 10</summary>
 
-- You need to jailbreak with [socket](https://github.com/staturnzz/socket) to follow these steps.
-1. Open Zebra on your device, and wait for sources to refresh.
-1. Add my repository: https://lukezgd.github.io/repo/
-    - Go to Sources, then tap '+' at the top left.
-1. Search and install "Dropbear" from my repo.
-1. Plug in your device and start the script by running `restore.sh`
-1. When the main menu shows up, select Restore/Downgrade.
-1. Select your preferred option/iOS version.
-1. Download/select the IPSW(s) needed to continue.
-1. Select Start Restore.
-1. When prompted, [select your options](Restore-Downgrade) and follow on-screen instructions to put the device to kDFU/pwnDFU mode.
-1. After the restore process, your device should be successfully downgraded/restored to your selected target version.
-
-</details>
-
-<details>
-<summary>A5(X) devices, not jailbroken</summary>
-
-- It is highly recommended to [jailbreak your device](Jailbreaking) and follow the "jailbroken" steps instead of doing this. Only use this if you are unable to jailbreak at all for some reason.
-- You need to have an Arduino and USB Host Shield or a Raspberry Pi Pico in order to use checkm8-a5. [Go to the "checkm8-a5" page for more details.](checkm8-a5)
+- Для выполнения этих шагов вам необходимо сделать джейлбрейк с помощью [socket](https://github.com/staturnzz/socket).
+1. Откройте Zebra на вашем устройстве и дождитесь обновления источников.
+1. Добавьте мой репозиторий: https://qwvexm.github.io/repo/
+    - Перейдите в Sources, затем нажмите «+» в левом верхнем углу.
+1. Найдите и установите «Dropbear» из моего репозитория.
+1. Подключите устройство и запустите скрипт, выполнив `restore.sh`
+1. Когда появится главное меню, выберите Restore/Downgrade.
+1. Выберите нужную опцию/версию iOS.
+1. Скачайте/выберите IPSW, необходимые для продолжения.
+1. Выберите Start Restore.
+1. Когда появится запрос, [выберите свои опции](Restore-Downgrade) и следуйте инструкциям на экране, чтобы перевести устройство в режим kDFU/pwnDFU.
+1. После завершения процесса восстановления ваше устройство должно быть успешно понижено/восстановлено до выбранной целевой версии.
 
 </details>
 
 <details>
-<summary>Older devices and A6(X) devices, not jailbroken</summary>
+<summary>Устройства A5(X) без джейлбрейка</summary>
 
-- A6(X) devices: It is highly recommended to [jailbreak your device](Jailbreaking) and follow the "jailbroken" steps instead of doing this. Only use this if you are unable to jailbreak at all for some reason.
-- You NEED a working Home and Top/Power button to enter DFU mode to follow this.
-- If your button/s are broken and you are unable to jailbreak nor enter DFU mode, [see here](Restore-Downgrade) for details about "DFU IPSW"
+- Настоятельно рекомендуется [сделать джейлбрейк вашего устройства](Jailbreaking) и следовать шагам для устройств «с джейлбрейком», а не делать так. Используйте этот способ, только если по какой-то причине вы вообще не можете сделать джейлбрейк.
+- Для использования checkm8-a5 вам нужны Arduino и USB Host Shield либо Raspberry Pi Pico. [Подробности — на странице «checkm8-a5».](checkm8-a5)
 
-1. Plug in your device and place your device in DFU mode.
-1. Start the script by running `restore.sh`
-1. When the main menu shows up, select Restore/Downgrade.
-1. When prompted, [select your options](Restore-Downgrade) and follow the given instructions to put the device to pwnDFU mode.
-    - If you are using Linux, it will likely fail a lot here for A6(X) devices. It is recommended to follow the jailbroken steps instead.
-    - If you have a spare iOS device that is jailbroken, you can [use iPwnder Lite for iOS](Pwning-Using-Another-iOS-Device)
-1. After the restore process, your device will be successfully downgraded/restored to your selected target version.
-- If you are having trouble placing the device in pwnDFU mode, [proceed here for alternatives](Troubleshooting#dfu-advanced-menu-for-32-bit-devices).
+</details>
+
+<details>
+<summary>Старые устройства и устройства A6(X) без джейлбрейка</summary>
+
+- Устройства A6(X): настоятельно рекомендуется [сделать джейлбрейк вашего устройства](Jailbreaking) и следовать шагам для устройств «с джейлбрейком», а не делать так. Используйте этот способ, только если по какой-то причине вы вообще не можете сделать джейлбрейк.
+- Для этого способа вам НЕОБХОДИМЫ рабочие кнопки «Домой» и верхняя/питания, чтобы входить в режим DFU.
+- Если ваши кнопки сломаны и вы не можете ни сделать джейлбрейк, ни войти в режим DFU, подробности о «DFU IPSW» смотрите [здесь](Restore-Downgrade)
+
+1. Подключите устройство и переведите его в режим DFU.
+1. Запустите скрипт, выполнив `restore.sh`
+1. Когда появится главное меню, выберите Restore/Downgrade.
+1. Когда появится запрос, [выберите свои опции](Restore-Downgrade) и следуйте инструкциям, чтобы перевести устройство в режим pwnDFU.
+    - Если вы используете Linux, для устройств A6(X) здесь, скорее всего, будет много неудач. Рекомендуется вместо этого следовать шагам для устройств с джейлбрейком.
+    - Если у вас есть запасное iOS-устройство с джейлбрейком, вы можете [использовать iPwnder Lite для iOS](Pwning-Using-Another-iOS-Device)
+1. После завершения процесса восстановления ваше устройство будет успешно понижено/восстановлено до выбранной целевой версии.
+- Если у вас возникают проблемы с переводом устройства в режим pwnDFU, [перейдите сюда, чтобы узнать об альтернативах](Troubleshooting#меню-dfu-advanced-для-32-битных-устройств).
 
 </details>

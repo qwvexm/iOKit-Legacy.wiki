@@ -1,24 +1,24 @@
-**Hacktivation** is the process of activating an iPhone without a valid SIM card inserted. This is especially useful for the old iPhones that require a SIM card in order to activate the device.
+**Хактивация (Hacktivation)** — это процесс активации iPhone без вставленной действующей SIM-карты. Это особенно полезно для старых iPhone, которым для активации устройства требуется SIM-карта.
 
-In Legacy iOS Kit, there are two methods for hacktivation. It is required for the device to be jailbroken and/or restored, depending on the method used.
+В iOKit-Legacy есть два метода хактивации. В зависимости от используемого метода устройство должно быть с джейлбрейком и/или восстановлено.
 
-Support
-- Legacy iOS Kit can hacktivate the following devices:
+Поддержка
+- iOKit-Legacy может хактивировать следующие устройства:
     - iPhone 2G/3G/3GS/4
     - iPad 1
-    - Devices with an IMEI starting with 9900
-    - iPod touch 4 (see [issue #756](https://github.com/LukeZGD/Legacy-iOS-Kit/issues/756))
-- iOS 3.0 through 7.1.2 are supported.
-    - iOS 8 and newer are not supported, and hacktivation options will not be shown.
-- Both methods below are available on all supported devices.
+    - Устройства с IMEI, начинающимся на 9900
+    - iPod touch 4 (см. [issue #756](https://github.com/qwvexm/iOKit-Legacy/issues/756))
+- Поддерживаются iOS с 3.0 по 7.1.2.
+    - iOS 8 и новее не поддерживаются, и опции хактивации отображаться не будут.
+- Оба метода ниже доступны на всех поддерживаемых устройствах.
 
-## Custom IPSW Method
+## Метод с кастомным IPSW
 
-To use this method, go to [Restore/Downgrade](Restore-Downgrade), select your preferred iOS version, and enable both **Jailbreak Option** and **Hacktivate Option**.
+Чтобы использовать этот метод, перейдите в [Restore/Downgrade](Restore-Downgrade), выберите предпочитаемую версию iOS и включите обе опции — **Jailbreak Option** и **Hacktivate Option**.
 
-## Jailbreak Method
+## Метод через джейлбрейк
 
-This method requires the device to either be jailbroken with OpenSSH installed or restored with the [Jailbreak Option enabled](Jailbreaking), which automatically installs OpenSSH.
+Для этого метода на устройстве должен быть выполнен джейлбрейк с установленным OpenSSH либо оно должно быть восстановлено с [включённой опцией Jailbreak Option](Jailbreaking), которая автоматически устанавливает OpenSSH.
 
-1. If the device is not already jailbroken, start by selecting **Jailbreak Device** from the main menu.
-2. Once the jailbreak is complete and the device has rebooted into normal mode, go to **Useful Utilities -> Hacktivate Device**.
+1. Если на устройстве ещё не выполнен джейлбрейк, начните с выбора **Jailbreak Device** в главном меню.
+2. Когда джейлбрейк завершится и устройство перезагрузится в обычный режим, перейдите в **Useful Utilities -> Hacktivate Device**.

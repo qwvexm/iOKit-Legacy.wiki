@@ -1,84 +1,84 @@
-**futurerestore** is a tool that allows for restoring 64-bit iOS devices with provided [SHSH blobs](Saving-SHSH-Blobs). Originally made by tihmstar, it has since been forked and is being maintained in [futurerestore nightly](https://github.com/futurerestore/futurerestore/).
+**futurerestore** — это инструмент, позволяющий восстанавливать 64-битные iOS-устройства с использованием предоставленных [SHSH-блобов](Saving-SHSH-Blobs). Первоначально созданный tihmstar, он с тех пор был форкнут и поддерживается в [futurerestore nightly](https://github.com/futurerestore/futurerestore/).
 
-Legacy iOS Kit has features that can serve it as a futurerestore helper of sorts to make usage of the tool much easier. With this, it also serves as an easier and more updated alternative to [FutureRestore GUI](https://github.com/CoocooFroggy/FutureRestore-GUI).
+В iOKit-Legacy есть функции, позволяющие использовать его в качестве своего рода помощника для futurerestore, что значительно упрощает работу с этим инструментом. Благодаря этому он также служит более простой и более актуальной альтернативой [FutureRestore GUI](https://github.com/CoocooFroggy/FutureRestore-GUI).
 
-Before using futurerestore, you will need SHSH blobs for your device, and the target iOS version must be compatible with the latest SEP/Baseband/Cryptex.
+Перед использованием futurerestore вам понадобятся SHSH-блобы для вашего устройства, а целевая версия iOS должна быть совместима с последними SEP/Baseband/Cryptex.
 
-Although SEP/BB compatibility mostly does not matter anymore for A9(X)/A10(X) devices thanks to [turdus merula](https://sep.lol/). Use that instead for iOS versions that are not compatible with latest SEP, and it also supports tethered downgrades for those without blobs.
+Хотя совместимость SEP/BB в основном больше не имеет значения для устройств A9(X)/A10(X) благодаря [turdus merula](https://sep.lol/). Используйте его для версий iOS, несовместимых с последним SEP; он также поддерживает tethered-даунгрейды для тех, у кого нет блобов.
 
-## Requirements
+## Требования
 
-- A7/A8/A9/A10/A11 device (checkm8 arm64 devices)
-- SHSH blobs for target iOS version
-- IPSW file for target iOS version
+- Устройство A7/A8/A9/A10/A11 (arm64-устройства, поддерживающие checkm8)
+- SHSH-блобы для целевой версии iOS
+- IPSW-файл для целевой версии iOS
 
-## Usage
+## Использование
 
-1. Plug in your device and start the script by running `restore.sh`
-1. When the main menu shows up, select Restore/Downgrade.
-1. Select "Other (Use SHSH Blobs)"
-    - See notes below about the "Set Nonce Only" option
-1. Select the target IPSW file and SHSH blobs, then select Start Restore.
-1. When prompted, select your options and follow the given instructions to put the device in recovery/pwnDFU mode.
-    - See notes below about the "Pwned Restore Option”
-1. After the restore process, your device will be successfully downgraded/restored to your selected target version.
+1. Подключите устройство и запустите скрипт, выполнив `restore.sh`
+1. Когда появится главное меню, выберите Restore/Downgrade.
+1. Выберите «Other (Use SHSH Blobs)»
+    - См. примечания ниже об опции «Set Nonce Only»
+1. Выберите целевой IPSW-файл и SHSH-блобы, затем выберите Start Restore.
+1. Когда появится запрос, выберите нужные опции и следуйте инструкциям, чтобы перевести устройство в режим recovery/pwnDFU.
+    - См. примечания ниже об «опции Pwned Restore Option»
+1. После завершения процесса восстановления ваше устройство будет успешно понижено/восстановлено до выбранной целевой версии.
 
-## Notes
+## Примечания
 
-- See Notes section in the [Restore/Downgrade](Restore-Downgrade#Notes) page regarding version compatibility
-- One option that will be prompted after selecting Start Restore is the "Pwned Restore Option." (`--use-pwndfu`) This option is recommended to be enabled at all times, especially for OTA/onboard/factory blobs where this is required to be enabled.
-    - For A7 devices, this option is disabled by default mainly because of difficulties pwning A7 devices (especially on Linux). If this is the case for you, it is recommended to set nonce manually for these devices instead.
-    - For A7 devices downgrading to iOS 10.3.3 (OTA Downgrade), pwning is done even with the Pwned Restore Option disabled since it is required. In this case, just select the default option.
-- There may be instances where blob validation needs to be skipped. This can be enabled by going to Misc Utilities -> Enable Flags -> Enable skip-blob flag, or running Legacy iOS Kit restore.sh with `--skip-blob`
-- There is also an option to "Set Nonce Only" meaning the device's nonce generator will be set to the selected SHSH blob generator, making the device ready for restoring even without the "Pwned Restore Option" enabled.
-- In Legacy iOS Kit, the builds of futurerestore currently come from [my fork](https://github.com/LukeeGD/futurerestore) with minimal changes such as disabled update check (fixing the Segmentation Fault that can be encountered when it checks for updates), and 10.11 El Capitan support.
-- The build of futurerestore used also depend on the target iOS version. For iOS 15 and lower, the main branch is used. The dev branch is only used when restoring to an iOS 16 or newer version.
+- Информацию о совместимости версий см. в разделе Notes на странице [Restore/Downgrade](Restore-Downgrade#примечания)
+- Одна из опций, которая будет предложена после выбора Start Restore, — «Pwned Restore Option» (`--use-pwndfu`). Рекомендуется всегда держать эту опцию включённой, особенно для OTA/onboard/factory-блобов, где её включение обязательно.
+    - Для устройств A7 эта опция по умолчанию отключена, главным образом из-за трудностей с pwn устройств A7 (особенно в Linux). Если это ваш случай, для таких устройств рекомендуется вместо этого вручную задать nonce.
+    - Для устройств A7, понижаемых до iOS 10.3.3 (OTA-даунгрейд), pwn выполняется даже при отключённой Pwned Restore Option, поскольку он обязателен. В этом случае просто выберите вариант по умолчанию.
+- Бывают случаи, когда нужно пропустить проверку блобов. Это можно включить, перейдя в Misc Utilities -> Enable Flags -> Enable skip-blob flag, либо запустив restore.sh iOKit-Legacy с `--skip-blob`
+- Также есть опция «Set Nonce Only»: генератор nonce устройства будет установлен в генератор выбранного SHSH-блоба, и устройство будет готово к восстановлению даже при отключённой «Pwned Restore Option».
+- В iOKit-Legacy сборки futurerestore в настоящее время берутся из [моего форка](https://github.com/LukeeGD/futurerestore) с минимальными изменениями, такими как отключённая проверка обновлений (это исправляет Segmentation Fault, который может возникать при проверке обновлений) и поддержка 10.11 El Capitan.
+- Используемая сборка futurerestore также зависит от целевой версии iOS. Для iOS 15 и ниже используется основная ветка (main). Ветка dev используется только при восстановлении на iOS 16 или новее.
 
-## Setting nonce generator manually
-- There is also the option to set the nonce generator of your device manually. You will need to do this if you want to restore with the "Pwned Restore Option" disabled.
-- Using "Set Nonce Only" is also an option as already mentioned in notes above
-- This section below can be especially useful for A8(X) devices since those have issues with setting the generator using futurerestore.
+## Ручная установка генератора nonce
+- Также есть возможность вручную задать генератор nonce вашего устройства. Это нужно сделать, если вы хотите выполнить восстановление при отключённой «Pwned Restore Option».
+- Использование «Set Nonce Only» — тоже вариант, как уже упоминалось в примечаниях выше
+- Раздел ниже может быть особенно полезен для устройств A8(X), поскольку у них есть проблемы с установкой генератора через futurerestore.
 
-### Finding generator
+### Поиск генератора
 
-- To find the generator for your blob, open the shsh2 file in a text editor and find "generator", you will find something like `0x1111111111111111`, take note of it as that is your generator.
-- If cannot find any generator in the blob, that blob cannot be used for restoring.
+- Чтобы найти генератор для вашего блоба, откройте shsh2-файл в текстовом редакторе и найдите «generator» — вы увидите что-то вроде `0x1111111111111111`; запомните это значение, это ваш генератор.
+- Если в блобе не удаётся найти генератор, такой блоб нельзя использовать для восстановления.
 
-### For iOS 10 and older
-1. Install MTerminal or NewTerm 2 from https://repo.chariz.com
-1. In MTerminal or NewTerm 2, run the following commands:
+### Для iOS 10 и старше
+1. Установите MTerminal или NewTerm 2 с https://repo.chariz.com
+1. В MTerminal или NewTerm 2 выполните следующие команды:
     ```
     su
-    alpine (or your root password if you changed it)
+    alpine (или ваш root-пароль, если вы его меняли)
     nvram com.apple.System.boot-nonce=[generator]
     ```
-    - For example, if your generator is `0x1111111111111111`, the command will be `nvram com.apple.System.boot-nonce=0x1111111111111111`
-1. Run `nvram -p` to verify
+    - Например, если ваш генератор — `0x1111111111111111`, команда будет `nvram com.apple.System.boot-nonce=0x1111111111111111`
+1. Выполните `nvram -p` для проверки
 
-### For iOS 11 and newer
+### Для iOS 11 и новее
 
-1. Add https://repo.1conan.com/ to your sources.
-1. Add https://repo.chariz.com/ to your sources.
-1. Download and install dimentio
-1. Download and install NewTerm 2
-1. Open NewTerm 2 on your device and type the following command:
+1. Добавьте https://repo.1conan.com/ в свои источники.
+1. Добавьте https://repo.chariz.com/ в свои источники.
+1. Скачайте и установите dimentio
+1. Скачайте и установите NewTerm 2
+1. Откройте NewTerm 2 на вашем устройстве и введите следующую команду:
     ```
     su root -c 'dimentio [generator]'
     ```
-    - For example, if your generator is `0x1111111111111111`, the command will be `su root -c 'dimentio 0x1111111111111111'`
-    - Type your root password when prompted (default is `alpine`)
-1. Run `nvram -p` to verify
+    - Например, если ваш генератор — `0x1111111111111111`, команда будет `su root -c 'dimentio 0x1111111111111111'`
+    - Когда появится запрос, введите ваш root-пароль (по умолчанию `alpine`)
+1. Выполните `nvram -p` для проверки
 
-### For iOS 14 and newer
+### Для iOS 14 и новее
 
-1. Add https://lukezgd.github.io/x8a4/ to your sources.
-1. Add https://repo.chariz.com/ to your sources.
-1. Download the following from the x8A4 repo: `libkrw0` 1.1.2, `libkrw0-tfp0` 1.1.2, `libx8a4-1`, `x8A4`
-1. Download and install NewTerm 2 or NewTerm 3 Beta
-1. Open NewTerm on your device and type the following command:
+1. Добавьте https://qwvexm.github.io/x8a4/ в свои источники.
+1. Добавьте https://repo.chariz.com/ в свои источники.
+1. Скачайте из репозитория x8A4 следующее: `libkrw0` 1.1.2, `libkrw0-tfp0` 1.1.2, `libx8a4-1`, `x8A4`
+1. Скачайте и установите NewTerm 2 или NewTerm 3 Beta
+1. Откройте NewTerm на вашем устройстве и введите следующую команду:
     ```
     sudo x8A4 -s [generator]
     ```
-    - For example, if your generator is `0x1111111111111111`, the command will be `sudo x8A4 -s 0x1111111111111111`
-    - Type your mobile password when prompted (for iOS 14, default is `alpine`; for iOS 15 and newer, whatever you set during Dopamine/palera1n setup)
-1. x8A4 should say successfully set apnonce
+    - Например, если ваш генератор — `0x1111111111111111`, команда будет `sudo x8A4 -s 0x1111111111111111`
+    - Когда появится запрос, введите ваш пароль mobile (для iOS 14 по умолчанию `alpine`; для iOS 15 и новее — тот, который вы задали при настройке Dopamine/palera1n)
+1. x8A4 должен сообщить, что apnonce успешно установлен

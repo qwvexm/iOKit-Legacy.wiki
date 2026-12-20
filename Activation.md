@@ -1,11 +1,11 @@
-All iOS devices require to go through a process called **Activation** in order to start using the device. 
+Всем iOS-устройствам для начала использования необходимо пройти процесс, называемый **активацией (Activation)**. 
 
-On iOS 5 and newer, this is built into the Setup process that users go through by connecting to Wi-Fi or cellular data.
+На iOS 5 и новее он встроен в процесс первоначальной настройки, который пользователи проходят, подключаясь к Wi-Fi или сотовой сети.
 
-On iOS 4 and older though, the device will be in the "Activation screen" where the device will display an iTunes logo and USB cable, with the battery indicator at the top right to differentiate it from recovery mode.
+На iOS 4 и старше устройство будет находиться на «экране активации», где отображаются логотип iTunes и USB-кабель, а индикатор заряда батареи в правом верхнем углу отличает этот экран от режима восстановления (recovery mode).
 
-**Activation** is typically done by iTunes or Finder, but it can also be done with a utility called ideviceactivation, which is identical to how iTunes activates devices.
+**Активация** обычно выполняется через iTunes или Finder, но её также можно выполнить с помощью утилиты ideviceactivation, которая работает так же, как активация устройств в iTunes.
 
-**To do activation in Legacy iOS Kit, just go to: Main Menu or Misc Utilities -> Attempt Activation**
+**Чтобы выполнить активацию в iOKit-Legacy, перейдите в: Main Menu или Misc Utilities -> Attempt Activation**
 
-This process requires a SIM card for iPhone 2G, 3G, 3GS, and 4. It can also be done without a valid SIM card by going through [Hacktivation](Hacktivation) instead.
+Для iPhone 2G, 3G, 3GS и 4 этот процесс требует SIM-карту. Активацию можно выполнить и без действующей SIM-карты, воспользовавшись вместо этого [хактивацией](Hacktivation).

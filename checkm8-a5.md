@@ -1,97 +1,97 @@
-- The main recommendation for A5(X) devices is to just use **Jailbroken/kDFU mode** as much as possible. For the procedures that need pwned DFU mode (like tethered downgrade/boot), continue reading this section.
-- For A5(X) devices, additional hardware is required to enter pwned DFU mode.
+- Основная рекомендация для устройств A5(X) — максимально использовать режим **Jailbroken/kDFU**. Для процедур, которым нужен режим pwned DFU (например, tethered-даунгрейд/загрузка), продолжайте читать этот раздел.
+- Для устройств A5(X) для входа в режим pwned DFU требуется дополнительное оборудование.
 
-There are 3 methods of using checkm8-a5: with a [Raspberry Pi Pico and adapter](#raspberry-pi-pico), a [Wii (a5mate)](#wii), or an [Arduino and USB Host Shield](#arduino-and-usb-host-shield).
+Есть 3 способа использования checkm8-a5: с [Raspberry Pi Pico и адаптером](#raspberry-pi-pico), с [Wii (a5mate)](#wii) или с [Arduino и USB Host Shield](#arduino-и-usb-host-shield).
 
-## Note about A5(X) types
+## Примечание о типах A5(X)
 
-There are multiple revisions of the A5(X) SOC, and knowing which one your devices have is essential for successful pwning.
+Существует несколько ревизий SoC A5(X), и для успешного pwn необходимо знать, какая из них у вашего устройства.
 
-- 8940 = iPhone 4S, iPad 2 (except iPad2,4)
-- 8942 = iPad 2 Rev A (iPad2,4), iPad mini 1, iPod touch 5th gen, Apple TV 3 (AppleTV3,1)
+- 8940 = iPhone 4S, iPad 2 (кроме iPad2,4)
+- 8942 = iPad 2 Rev A (iPad2,4), iPad mini 1, iPod touch 5-го поколения, Apple TV 3 (AppleTV3,1)
 - 8945 = iPad 3
-- Note: For iPad 2 Wi-Fi models, there are 2 types: 
-    - EMC 2415 (iPad2,1, this is 8940)
-    - EMC 2560 (iPad2,4, this is 8942)
-    - You can which one is yours at the back of your iPad, or by running Legacy iOS Kit.
-    - Both are A1395, so the only way to differentiate them is the model (iPad2,x) and EMC.
+- Примечание: у моделей iPad 2 Wi-Fi есть 2 типа: 
+    - EMC 2415 (iPad2,1, это 8940)
+    - EMC 2560 (iPad2,4, это 8942)
+    - Узнать, какой у вас, можно на задней панели iPad или запустив iOKit-Legacy.
+    - Оба имеют номер A1395, поэтому отличить их можно только по модели (iPad2,x) и EMC.
 
 ## Raspberry Pi Pico
 
-- checkm8-a5 for the Raspberry Pi Pico is the recommended and reliable option.
-- The source of the UF2 files are from here: https://www.reddit.com/r/LegacyJailbreak/comments/1djuprf/working_checkm8a5_on_the_raspberry_pi_pico/
+- checkm8-a5 для Raspberry Pi Pico — рекомендуемый и надёжный вариант.
+- Источник UF2-файлов: https://www.reddit.com/r/LegacyJailbreak/comments/1djuprf/working_checkm8a5_on_the_raspberry_pi_pico/
 
-### What board should I get?
+### Какую плату покупать?
 
-TL;DR: Get a Raspberry Pi Pico or Pico H-compatible board with an **RP2040, micro-USB, and no Wi-Fi**.
+Кратко: берите плату, совместимую с Raspberry Pi Pico или Pico H, с **RP2040, micro-USB и без Wi-Fi**.
 
-- Raspberry Pi Pico or Pico H clones will work. They do not need to be original boards, as long as they use the RP2040.
-- Raspberry Pi Pico W (Wi-Fi) boards will work, but the onboard LED will not function as an indicator.
-- Raspberry Pi Pico 2 / Pico 2 W (RP2350) boards will NOT work. These devices will not accept the checkm8-a5 UF2 files.
-- Pico boards with USB-C may work, but you will need to power the board [through the VSYS pin](https://www.penguintutor.com/electronics/pico-power).
-    - If you are unfamiliar with this, it is recommended to use a micro-USB Pico instead. 
-    - USB-C Pico boards are not covered in this guide.
+- Клоны Raspberry Pi Pico или Pico H подойдут. Они не обязаны быть оригинальными платами, если используют RP2040.
+- Платы Raspberry Pi Pico W (с Wi-Fi) будут работать, но встроенный светодиод не будет работать как индикатор.
+- Платы Raspberry Pi Pico 2 / Pico 2 W (RP2350) НЕ подойдут. Эти устройства не принимают UF2-файлы checkm8-a5.
+- Платы Pico с USB-C могут работать, но питание на плату нужно подавать [через контакт VSYS](https://www.penguintutor.com/electronics/pico-power).
+    - Если вы с этим не знакомы, рекомендуется использовать Pico с micro-USB. 
+    - Платы Pico с USB-C в этом руководстве не рассматриваются.
 
-### Flashing
+### Прошивка
 
-1. Download the UF2 files to be used for flashing here: https://github.com/LukeZGD/Legacy-iOS-Kit-Keys/releases/download/a/checkm8-pico.zip
-1. While holding down the BOOTSEL button, connect the Pi Pico to your PC/Mac.
+1. Скачайте UF2-файлы для прошивки здесь: https://github.com/qwvexm/iOKit-Legacy-Keys/releases/download/a/checkm8-pico.zip
+1. Удерживая кнопку BOOTSEL, подключите Pi Pico к ПК/Mac.
 
 <img width="261" height="287" alt="gif from WaveShare" src="https://github.com/user-attachments/assets/28612c6c-1227-4efb-bc28-202227416253" />
 
-<sub>GIF from Waveshare.</sub>
+<sub>GIF от Waveshare.</sub>
 
-3. In the RPI-RP2 drive, place the correct UF2 file (8940, 8942, or 8945) for your A5(X) device.
-4. The onboard LED on the Pico should start blinking in 1 second intervals. This means flashing is successful and the Pico is waiting for a device.
+3. В диск RPI-RP2 поместите нужный UF2-файл (8940, 8942 или 8945) для вашего устройства A5(X).
+4. Встроенный светодиод на Pico должен начать мигать с интервалом в 1 секунду. Это означает, что прошивка прошла успешно и Pico ожидает устройство.
 
-### Pwning
+### Pwn
 
-1. You will need a "Micro USB 2 in 1 OTG Y cable", one that has the following ports:
-    - USB-A port: The A5(X) device will be connected here with the 30-pin/lightning/micro-USB cable.
-    - Male Micro-USB plug: This will be connected to the Pi Pico.
-    - Female Micro-USB port: This will be connected to your PC/Mac or power adapter.
+1. Вам понадобится кабель «Micro USB 2 in 1 OTG Y», имеющий следующие порты:
+    - Порт USB-A: сюда будет подключено устройство A5(X) с помощью 30-пинового/lightning/micro-USB кабеля.
+    - Штекер Micro-USB (male): подключается к Pi Pico.
+    - Разъём Micro-USB (female): подключается к вашему ПК/Mac или адаптеру питания.
 
 <img width="295" height="193" alt="Micro USB 2 in 1 OTG Y cable" src="https://github.com/user-attachments/assets/95203a20-fd49-4cb7-a0d8-61f1b8ad992d" />
 
-2. Connect the adapter to the Pi Pico (Male Micro-USB) and power (Female Micro-USB). Then, plug the **A5(X) device in DFU mode** (USB-A port).
-2. The onboard LED on the Pico should start flashing rapidly. When it changes to a quick blink every half second, that means the pwning is done.
-    - On Pico W boards, the LED cannot be used as an indicator. Instead, wait about 15 seconds.
-    - If you do not see rapid flashing or the LED is blinking twice repeatedly, the pwning has failed, re-enter DFU mode to try again.
-2. Unplug your A5(X) device from the Pico and plug into your PC/Mac.
-2. Run Legacy iOS Kit. You should see `Pwned: checkm8` in the main menu.
-    - If you do not see `Pwned: checkm8` or the device is not detected at all, the pwning has failed, re-enter DFU mode to try again.
+2. Подключите адаптер к Pi Pico (штекер Micro-USB) и к питанию (разъём Micro-USB). Затем подключите **устройство A5(X) в режиме DFU** (порт USB-A).
+2. Встроенный светодиод на Pico должен начать быстро мигать. Когда он перейдёт на быстрое мигание раз в полсекунды, это означает, что pwn завершён.
+    - На платах Pico W светодиод нельзя использовать как индикатор. Вместо этого подождите около 15 секунд.
+    - Если вы не видите быстрого мигания или светодиод постоянно дважды мигает, pwn не удался — снова войдите в режим DFU и повторите попытку.
+2. Отключите устройство A5(X) от Pico и подключите к ПК/Mac.
+2. Запустите iOKit-Legacy. В главном меню вы должны увидеть `Pwned: checkm8`.
+    - Если вы не видите `Pwned: checkm8` или устройство вообще не обнаружено, pwn не удался — снова войдите в режим DFU и повторите попытку.
 
-### Demonstration
+### Демонстрация
 
 https://github.com/user-attachments/assets/2857c614-8a1a-49d9-b493-afb6a82bc7ff
 
-The video above shows the different Pi Pico onboard LED patterns during the process:
+На видео выше показаны разные схемы мигания встроенного светодиода Pi Pico в ходе процесса:
 
-- The iPhone 4S is first connected in Recovery Mode. The Pico blinks twice repeatedly, which means it detects a device, but the device is not in DFU mode.
-- While no usable DFU device is detected, the Pico blinks on and off once per second, which means it is waiting for a device.
-- After the device is placed into DFU mode, the Pico starts flashing rapidly, indicating that the pwning process is in progress.
-- When the LED changes to a quick blink every half second, the pwning process is complete.
-- At that point, the device can be disconnected from the adapter and reconnected to the PC or Mac.
+- Сначала iPhone 4S подключён в режиме Recovery Mode. Pico постоянно дважды мигает, что означает, что он обнаружил устройство, но устройство не находится в режиме DFU.
+- Пока пригодное DFU-устройство не обнаружено, Pico включается и выключается раз в секунду, что означает ожидание устройства.
+- После перевода устройства в режим DFU Pico начинает быстро мигать, указывая на то, что процесс pwn выполняется.
+- Когда светодиод переходит на быстрое мигание раз в полсекунды, процесс pwn завершён.
+- После этого устройство можно отключить от адаптера и снова подключить к ПК или Mac.
 
-## Notes
+## Примечания
 
-- If entering pwnDFU mode and/or sending pwned iBSS failed, the downgrade/restore will not work, and you need to [force restart](https://support.apple.com/guide/iphone/iph8903c3ee6/ios) and try pwning again.
-- Also make sure that you have not sent a pwned iBSS yet if you will be tether booting iOS 4 on iPad 2.
+- Если вход в режим pwnDFU и/или отправка pwned iBSS не удались, даунгрейд/восстановление не сработает, и вам нужно [принудительно перезагрузить устройство](https://support.apple.com/guide/iphone/iph8903c3ee6/ios) и снова попытаться выполнить pwn.
+- Также убедитесь, что вы ещё не отправляли pwned iBSS, если будете выполнять tethered-загрузку iOS 4 на iPad 2.
 
 ## Wii
 
-You can also use checkm8-a5 on the Wii [using a5mate](https://github.com/Olsro/a5mate). See the README in the linked repo for usage and details.
+Вы также можете использовать checkm8-a5 на Wii [с помощью a5mate](https://github.com/Olsro/a5mate). Подробности по использованию см. в README по ссылке на репозиторий.
 
-## Arduino and USB Host Shield
+## Arduino и USB Host Shield
 
 <details>
-<summary>Not recommended: Arduino and USB Host Shield</summary>
+<summary>Не рекомендуется: Arduino и USB Host Shield</summary>
 
-This is a less recommended, but more widely known, alternative using `checkm8-a5`.
+Это менее рекомендуемая, но более известная альтернатива с использованием `checkm8-a5`.
 
-- Use [my fork of checkm8-a5](https://github.com/LukeZGD/checkm8-a5) with an Arduino and USB Host Shield.
-- **Arduino clones:** Clones with an ATmega chip may work fine (sometimes listed as "DIP"). Avoid CH340 "SMD" clones, as they are highly unreliable with `checkm8-a5`.
-- **Video tutorial:** [Installing and using checkm8-a5](https://www.youtube.com/watch?v=efAxIXieCLM). Stop at around 7:12; the remaining steps are no longer necessary.
-- **Written tutorial:** [ios.cfw.guide](https://ios.cfw.guide/using-checkm8-a5)
+- Используйте [мой форк checkm8-a5](https://github.com/qwvexm/checkm8-a5) с Arduino и USB Host Shield.
+- **Клоны Arduino:** клоны с чипом ATmega могут работать нормально (иногда обозначаются как «DIP»). Избегайте «SMD»-клонов на CH340, так как они крайне ненадёжны с `checkm8-a5`.
+- **Видеоруководство:** [Установка и использование checkm8-a5](https://www.youtube.com/watch?v=efAxIXieCLM). Остановитесь примерно на 7:12; остальные шаги больше не нужны.
+- **Текстовое руководство:** [ios.cfw.guide](https://ios.cfw.guide/using-checkm8-a5)
 
 </details>

@@ -1,44 +1,44 @@
-Legacy iOS Kit has an option to create and boot an **SSH Ramdisk** for all supported devices.
+В iOKit-Legacy есть опция для создания и загрузки **SSH-рамдиска (SSH Ramdisk)** для всех поддерживаемых устройств.
 
-## Notes
+## Примечания
 
-- Supported devices: All 32-bit devices, most 64-bit (A7/A8/A9/A10/A11) devices
-- 32-bit devices on iOS 9 or newer may/will have issues on trying to mount and/or access the data partition (`/mnt2` or `/dev/disk0s1s2`)
-    - Try running `fsck_hfs -f /dev/disk0s1s2` as this can resolve the issue in some cases
-- 64-bit devices on lower than iOS 11.3 will have issues writing to the data partition
+- Поддерживаемые устройства: все 32-битные устройства, большинство 64-битных (A7/A8/A9/A10/A11) устройств
+- На 32-битных устройствах с iOS 9 или новее могут/будут возникать проблемы при попытке смонтировать раздел данных и/или получить к нему доступ (`/mnt2` или `/dev/disk0s1s2`)
+    - Попробуйте выполнить `fsck_hfs -f /dev/disk0s1s2`, так как в некоторых случаях это может решить проблему
+- На 64-битных устройствах с iOS ниже 11.3 будут возникать проблемы с записью в раздел данных
 
-## Usage
+## Использование
 
-- Run Legacy iOS Kit: `./restore.sh`
-- Go to Useful Utilities -> SSH Ramdisk
-- Select option/s needed in SSH Ramdisk Menu
+- Запустите iOKit-Legacy: `./restore.sh`
+- Перейдите в Useful Utilities -> SSH Ramdisk
+- Выберите нужные опции в меню SSH Ramdisk
 
-## Options
+## Опции
 
-- Connect to SSH - Connect to the device via SSH
-- Dump Blobs - Dump onboard SHSH blobs of the device. 64-bit devices only.
-    - For 32-bit devices, go to [Saving onboard SHSH blobs of current iOS version](Saving-onboard-SHSH-blobs-of-current-iOS-version)
-- Install TrollStore - Install [TrollStore](https://github.com/opa334/TrollStore) to Tips app of the device. 64-bit devices on iOS 14/15 ONLY.
-- Dump Baseband/Activation - Dump baseband and activation record files from the device. 32-bit devices only.
-- Disable/Enable Exploit - Send commands to set NVRAM variables for powdersn0w devices.
-- Get iOS Version - Get the current iOS version of the device.
-- Clear NVRAM - Send command to clear NVRAM of the device.
-- Update DateTime - Update the date and time of the device to current.
-- Reboot Device - Reboot the device and exit script.
-- Exit - Exit the script.
-    - SSH ramdisk is still booted on the device and can be connected to manually or by running `./restore.sh --sshrd-menu`
+- Connect to SSH — подключение к устройству по SSH
+- Dump Blobs — выгрузка onboard SHSH-блобов устройства. Только для 64-битных устройств.
+    - Для 32-битных устройств перейдите в [Сохранение onboard SHSH-блобов текущей версии iOS](Saving-onboard-SHSH-blobs-of-current-iOS-version)
+- Install TrollStore — установка [TrollStore](https://github.com/opa334/TrollStore) в приложение Tips (Советы) на устройстве. ТОЛЬКО для 64-битных устройств на iOS 14/15.
+- Dump Baseband/Activation — выгрузка файлов базбанда и записи активации с устройства. Только для 32-битных устройств.
+- Disable/Enable Exploit — отправка команд для установки переменных NVRAM для устройств powdersn0w.
+- Get iOS Version — получение текущей версии iOS устройства.
+- Clear NVRAM — отправка команды для очистки NVRAM устройства.
+- Update DateTime — обновление даты и времени устройства до текущих.
+- Reboot Device — перезагрузка устройства и выход из скрипта.
+- Exit — выход из скрипта.
+    - SSH-рамдиск по-прежнему загружен на устройстве, и к нему можно подключиться вручную или выполнив `./restore.sh --sshrd-menu`
 
-## Accessing Data
+## Доступ к данным
 
-For accessing data, note the following:
+Для доступа к данным учтите следующее:
 
-- Host: `sftp://127.0.0.1` | User: root (or mobile) | Password: alpine | Port: 6414
-- Use tools like Filezilla to access the files. Make sure to also run the needed mount command first
-- Mount command for 32-bit devices: `mount.sh`
-- Mount commands for 64-bit devices:
-    - Mount filesystems with this command (for iOS 11.3 and newer): `mount_filesystems`
-    - Mount root filesystem with this command (for iOS 10.3.x and newer): `mount_apfs /dev/disk0s1s1 /mnt1`
-    - Mount root filesystem with this command (for iOS 10.2.1 and older): `mount_hfs /dev/disk0s1s1 /mnt1`
-    - Warning: Mounting and/or modifying data partition (`/dev/disk0s1s2 /mnt2`) might not work for 64-bit devices.
-    - Warning: Mount filesystems at your own risk: there is a chance of bootlooping on 64-bit devices on older than iOS 11.3.
-    - Warning: The `mount_filesystems` command will likely have issues on tether downgraded devices.
+- Хост: `sftp://127.0.0.1` | Пользователь: root (или mobile) | Пароль: alpine | Порт: 6414
+- Используйте для доступа к файлам такие инструменты, как Filezilla. Не забудьте также сначала выполнить нужную команду монтирования
+- Команда монтирования для 32-битных устройств: `mount.sh`
+- Команды монтирования для 64-битных устройств:
+    - Смонтировать файловые системы этой командой (для iOS 11.3 и новее): `mount_filesystems`
+    - Смонтировать корневую файловую систему этой командой (для iOS 10.3.x и новее): `mount_apfs /dev/disk0s1s1 /mnt1`
+    - Смонтировать корневую файловую систему этой командой (для iOS 10.2.1 и старше): `mount_hfs /dev/disk0s1s1 /mnt1`
+    - Предупреждение: монтирование и/или изменение раздела данных (`/dev/disk0s1s2 /mnt2`) может не работать на 64-битных устройствах.
+    - Предупреждение: монтируйте файловые системы на свой страх и риск: на 64-битных устройствах с iOS старше 11.3 есть вероятность bootloop.
+    - Предупреждение: команда `mount_filesystems`, скорее всего, будет вызывать проблемы на устройствах, понижённых tethered-способом.

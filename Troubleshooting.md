@@ -1,36 +1,36 @@
-## Common issues
-- **If something in the process does not work for you:** try unplugging/replugging the device, switching between different USB ports/cables, also try USB 2 or 3 ports
-- If you are using a Mac with only USB-C ports (such as Apple Silicon Macs), it is recommended to **not use USB dongles** to connect your device. **Use a USB dock or hub.**
-    - The exception to this is for S5L8900 devices (iPhone 2G, 3G, touch 1), where dongles should be used instead of a dock/hub.
-- If you are having stability issues after restoring to iOS 8, **enable Airplane Mode and disable Location Services** as a workaround. This is an iOS 8 issue and there is no known fix other than the workaround.
-- **IPSW file integrity** will be verified before restoring and/or creating custom IPSW (if custom IPSW is already created, this will be skipped) This is done to make sure that the IPSW is not corrupt or incomplete.
-- **For users having issues with missing libraries/tools:** try to re-install dependencies by deleting the `firstrun` file in the `resources` folder, then run the script again.
-- If your device is not being detected in normal mode, make sure to also trust the computer by selecting "Trust" at the pop-up. Also try to restart your PC/Mac before retrying.
-- If your device is having issues restoring, try deleting any/all existing custom IPSWs before retrying.
-- If your device is having issues restoring on Linux, also try to run `sudo killall usbmuxd usbmuxd2` before retrying.
-- Note for Apple Silicon Mac users: Better use a USB Dock than USB Dongle for connecting your devices. Since with dongles, the device needs a quick unplug and replug every time the device changes modes.
-- **32-bit devices**: If the SSH step fails for you, [try these steps](#32-bit-devices) to make sure that SSH is successful
-- Exit DFU Mode: Hold the TOP and HOME buttons of your device for about 15 seconds.
-- Exit Recovery Mode: Run the script while the device is in recovery mode, select Downgrade Device, and select the option to exit recovery.
-- **When opening an issue, send the FULL log. If you only send a partial log or not send a log at all, your issue will be dismissed and closed.**
-- [Using manually saved SHSH blobs](#using-manually-saved-shsh-blobs)
-- [Clearing NVRAM](#clearing-nvram)
+## Частые проблемы
+- **Если что-то в процессе у вас не работает:** попробуйте отключить/снова подключить устройство, переключиться между разными USB-портами/кабелями, а также попробуйте порты USB 2 или 3
+- Если вы используете Mac только с портами USB-C (например, Mac на Apple Silicon), рекомендуется **не использовать USB-переходники (dongle)** для подключения устройства. **Используйте USB-док или хаб.**
+    - Исключение — устройства S5L8900 (iPhone 2G, 3G, touch 1): для них следует использовать переходники вместо дока/хаба.
+- Если после восстановления на iOS 8 у вас возникают проблемы со стабильностью, в качестве обходного пути **включите режим «В самолёте» и отключите службы геолокации**. Это проблема iOS 8, и известного исправления, кроме обходного пути, нет.
+- **Целостность IPSW-файла** проверяется перед восстановлением и/или созданием кастомного IPSW (если кастомный IPSW уже создан, эта проверка пропускается). Это делается, чтобы убедиться, что IPSW не повреждён и не загружен не полностью.
+- **Для пользователей, у которых возникают проблемы с отсутствующими библиотеками/инструментами:** попробуйте переустановить зависимости, удалив файл `firstrun` в папке `resources`, затем снова запустите скрипт.
+- Если ваше устройство не обнаруживается в обычном режиме, обязательно также доверьтесь компьютеру, выбрав «Trust» («Доверять») во всплывающем окне. Также попробуйте перезагрузить ПК/Mac перед повторной попыткой.
+- Если у вашего устройства возникают проблемы с восстановлением, попробуйте удалить все существующие кастомные IPSW перед повторной попыткой.
+- Если у вашего устройства возникают проблемы с восстановлением в Linux, также попробуйте выполнить `sudo killall usbmuxd usbmuxd2` перед повторной попыткой.
+- Примечание для пользователей Mac на Apple Silicon: лучше использовать USB-док, чем USB-переходник, для подключения ваших устройств. Дело в том, что при использовании переходников устройство нужно быстро отключать и снова подключать каждый раз, когда оно меняет режим.
+- **32-битные устройства**: если шаг с SSH у вас не удаётся, [попробуйте эти шаги](#32-битные-устройства), чтобы убедиться, что SSH работает
+- Выход из режима DFU: удерживайте кнопки TOP (верхнюю) и HOME («Домой») вашего устройства примерно 15 секунд.
+- Выход из режима восстановления (Recovery Mode): запустите скрипт, пока устройство находится в режиме восстановления, выберите Downgrade Device и выберите опцию выхода из режима восстановления.
+- **При создании issue отправляйте ПОЛНЫЙ лог. Если вы отправите только часть лога или не отправите лог вообще, ваш issue будет отклонён и закрыт.**
+- [Использование вручную сохранённых SHSH-блобов](#использование-вручную-сохранённых-shsh-блобов)
+- [Очистка NVRAM](#очистка-nvram)
 
 
-## Script arguments/flags
-- **EntryDevice** - If the script is reading the ECID of your device incorrectly, you can enter it manually. To do this, run the script with `--entry-device` as an argument.
-- **NoColor** - If the text displayed by the script is unreadable because of the color, you can disable it. To do this, run the script with `--no-color` as an argument.
-- **NoDevice** - To perform operations without an iOS device connected, run the script with `--no-device` as an argument.
-    - In NoDevice mode, your only options are to Save OTA Blobs, and Create Custom IPSW for 32-bit devices.
-- Example of usage with argument: `./restore.sh --no-color --entry-device`
-    - The script accepts multiple arguments
-- The disable-bbupdate and dead-bb flags are not supported for restoring to latest iOS versions.
-- Warning: The "disable-bbupdate" flag does not always work in preserving baseband functionality. There is a chance of non-working baseband after the restore, so this option is considered as unreliable. Please do not enable this flag and use the latest baseband. Baseband version is pointless on these devices anyway.
-- All other options (full output of `--help`):
+## Аргументы/флаги скрипта
+- **EntryDevice** — если скрипт неправильно считывает ECID вашего устройства, вы можете ввести его вручную. Для этого запустите скрипт с аргументом `--entry-device`.
+- **NoColor** — если текст, выводимый скриптом, нечитаем из-за цвета, вы можете его отключить. Для этого запустите скрипт с аргументом `--no-color`.
+- **NoDevice** — чтобы выполнять операции без подключённого iOS-устройства, запустите скрипт с аргументом `--no-device`.
+    - В режиме NoDevice вам доступны только опции Save OTA Blobs и Create Custom IPSW для 32-битных устройств.
+- Пример использования с аргументом: `./restore.sh --no-color --entry-device`
+    - Скрипт принимает несколько аргументов
+- Флаги disable-bbupdate и dead-bb не поддерживаются при восстановлении на последние версии iOS.
+- Предупреждение: флаг «disable-bbupdate» не всегда помогает сохранить работоспособность базбанда. После восстановления базбанд может перестать работать, поэтому эта опция считается ненадёжной. Пожалуйста, не включайте этот флаг и используйте последний базбанд. На этих устройствах версия базбанда всё равно не имеет значения.
+- Все остальные опции (полный вывод `--help`):
 
 ```
- *** Legacy iOS Kit ***
-  - Script by LukeZGD -
+ *** iOKit-Legacy ***
+  - Script by qwvexm -
 
 Usage: ./restore.sh [Options]
 
@@ -84,84 +84,84 @@ For 64-bit checkm8 devices compatible with pwned restores:
     * Default SHSH path: <script location>/saved/shsh/<name of SHSH file>.shsh(2)
 ```
 
-## Notes for iPhone 4 powdersn0w
-- If you want to go back and restore to iOS 7.1.2, you need to disable the exploit
-    - From the main menu, select "Useful Utilities" > "Disable/Enable Exploit" or "Clear NVRAM"
-    - If disabling the exploit did not work: [Follow the steps for Clearing NVRAM](#clearing-nvram)
-- This script uses powdersn0w and mostly automates the downgrade process for the iPhone 4
-- **This supports all iPhone 4 models (iPhone3,1, 3,2, and 3,3)**
-- The downgrades have the option to jailbreak
-- Take note that not all downgrades are compatible with all models
-    - 8GB models may not work with downgrades below iOS 6/7
-    - Newer models may not work with downgrades below iOS 5
-    - If your device is not compatible as mentioned, you will get the error `Unable to find AppleNANDFTL`
-    - You can use sites like [Reincubate](https://reincubate.com/lookup) to check whether your device is compatible or not (Reincubate might be inaccurate, so find better sites like sickw or sndeep)
+## Примечания для iPhone 4 powdersn0w
+- Если вы хотите вернуться и восстановить iOS 7.1.2, нужно отключить эксплойт
+    - В главном меню выберите «Useful Utilities» > «Disable/Enable Exploit» или «Clear NVRAM»
+    - Если отключение эксплойта не помогло: [выполните шаги по очистке NVRAM](#очистка-nvram)
+- Этот скрипт использует powdersn0w и в основном автоматизирует процесс даунгрейда для iPhone 4
+- **Поддерживаются все модели iPhone 4 (iPhone3,1, 3,2 и 3,3)**
+- Для даунгрейдов есть опция джейлбрейка
+- Учтите, что не все даунгрейды совместимы со всеми моделями
+    - Модели на 8 ГБ могут не работать с даунгрейдами ниже iOS 6/7
+    - Более новые модели могут не работать с даунгрейдами ниже iOS 5
+    - Если ваше устройство несовместимо, как описано выше, вы получите ошибку `Unable to find AppleNANDFTL`
+    - Вы можете использовать такие сайты, как [Reincubate](https://reincubate.com/lookup), чтобы проверить, совместимо ли ваше устройство (Reincubate может быть неточным, поэтому поищите более точные сайты, например sickw или sndeep)
 
-## Notes for iPad 1 and iPod touch 3 powdersn0w
-- Note that iPod touch 3 on iOS 6.0 applies here too
-- If you want to go back and restore to iOS 5.1.1, you need to disable the exploit
-    - From the main menu, select "Useful Utilities" > "Disable/Enable Exploit" or "Clear NVRAM"
-    - If disabling the exploit did not work: [Follow the steps for Clearing NVRAM](#clearing-nvram)
-- To fix getting stuck in recovery mode after the powdersn0w restore, try going to: Useful Utilities -> Disable/Enable Exploit -> Enable Exploit
-    - If it still goes back to recovery after this, try exiting recovery mode: Main Menu -> Exit Recovery Mode
+## Примечания для iPad 1 и iPod touch 3 powdersn0w
+- Учтите, что iPod touch 3 на iOS 6.0 здесь тоже применимо
+- Если вы хотите вернуться и восстановить iOS 5.1.1, нужно отключить эксплойт
+    - В главном меню выберите «Useful Utilities» > «Disable/Enable Exploit» или «Clear NVRAM»
+    - Если отключение эксплойта не помогло: [выполните шаги по очистке NVRAM](#очистка-nvram)
+- Чтобы исправить зависание в режиме восстановления после восстановления с powdersn0w, попробуйте перейти в: Useful Utilities -> Disable/Enable Exploit -> Enable Exploit
+    - Если после этого устройство всё равно возвращается в режим восстановления, попробуйте выйти из него: Main Menu -> Exit Recovery Mode
 
 ## macOS
-- Note for Apple Silicon Mac users: Better **use a USB dock or hub** than USB dongle for connecting your devices. Do not use USB dongles.
-- macOS users should install bash, curl, git, and libusb from [Homebrew](https://brew.sh/) or [MacPorts](https://www.macports.org/). This is optional, but recommended.
-  - For Homebrew: `brew install bash curl git libusb`
-  - For MacPorts: `sudo port install bash curl git libusb`
-- If you get errors with Sideloader, try to install libimobiledevice from Homebrew or MacPorts.
-- If some tools are not working, you may try to `git clone` the repo: `git clone --filter=blob:none https://github.com/LukeZGD/Legacy-iOS-Kit` then try again from there
-  - You may also try this: `cd` to where the files are extracted, then run `sudo xattr -cr bin/macos`
+- Примечание для пользователей Mac на Apple Silicon: лучше **использовать USB-док или хаб**, чем USB-переходник, для подключения ваших устройств. Не используйте USB-переходники.
+- Пользователям macOS следует установить bash, curl, git и libusb из [Homebrew](https://brew.sh/) или [MacPorts](https://www.macports.org/). Это необязательно, но рекомендуется.
+  - Для Homebrew: `brew install bash curl git libusb`
+  - Для MacPorts: `sudo port install bash curl git libusb`
+- Если у вас возникают ошибки с Sideloader, попробуйте установить libimobiledevice из Homebrew или MacPorts.
+- Если некоторые инструменты не работают, вы можете попробовать выполнить `git clone` репозитория: `git clone --filter=blob:none https://github.com/qwvexm/iOKit-Legacy`, а затем повторить попытку оттуда
+  - Вы также можете попробовать следующее: перейдите с помощью `cd` туда, куда распакованы файлы, затем выполните `sudo xattr -cr bin/macos`
 
 ## Linux
-- checkm8 is unfortunately less reliable for A6/A7 devices on Linux, you may have to try multiple times.
-- You may also try in a live USB
-- If you have a PC with an AMD desktop CPU, this can significantly lower success rates of checkm8.
-- You may have to get a machine running macOS to get your device to enter pwnDFU mode, or **[use iPwnder Lite for iOS](Pwning-Using-Another-iOS-Device)** to continue the process on Linux
-    - On AMD desktops, getting a PCIe USB card and plugging the iOS device into it will pwn successfully
-    - For advanced users: Hackintosh and macOS KVM with USB passthrough will also work if set up properly
-- On Debian, you may experience "socket: operation not permitted" error when ping command is used.
-    - Try running this to fix the ping command: `sudo /usr/sbin/setcap 'cap_net_admin,cap_net_raw+ep' $(command -v ping)`
-- Note for users on unsupported distributions: While you may still use this utility, this script and the binaries it uses assume a "standard" Linux distribution using glibc, with `sudo` available, etc. If you’re using a non-standard setup, expect some things to break, as your configuration will not be supported.
+- checkm8, к сожалению, менее надёжен для устройств A6/A7 в Linux, возможно, придётся пробовать несколько раз.
+- Вы также можете попробовать с live-USB
+- Если у вас ПК с настольным процессором AMD, это может значительно снизить успешность checkm8.
+- Возможно, вам придётся взять машину с macOS, чтобы перевести устройство в режим pwnDFU, либо **[использовать iPwnder Lite для iOS](Pwning-Using-Another-iOS-Device)**, чтобы продолжить процесс в Linux
+    - На настольных ПК с AMD pwn пройдёт успешно, если приобрести PCIe USB-карту и подключить iOS-устройство к ней
+    - Для опытных пользователей: Hackintosh и macOS KVM с проброском USB (USB passthrough) также будут работать при правильной настройке
+- В Debian при использовании команды ping может возникать ошибка «socket: operation not permitted».
+    - Попробуйте выполнить это, чтобы исправить команду ping: `sudo /usr/sbin/setcap 'cap_net_admin,cap_net_raw+ep' $(command -v ping)`
+- Примечание для пользователей неподдерживаемых дистрибутивов: хотя вы всё же можете использовать эту утилиту, этот скрипт и используемые им бинарные файлы предполагают «стандартный» дистрибутив Linux с glibc, доступным `sudo` и т. д. Если вы используете нестандартную конфигурацию, будьте готовы к тому, что что-то сломается, так как ваша конфигурация не поддерживается.
 
 ## Windows
-- **There is no Windows version of Legacy iOS Kit. It will never be supported.**
-- **Windows users should use Legacy iOS Kit on Linux or macOS instead.**
-- You can easily create an Ubuntu live USB with tools like [Rufus](https://rufus.ie/). Make sure to enable [Persistent Storage](https://www.linuxuprising.com/2019/08/rufus-creating-persistent-storage-live.html), or use another USB drive to store Legacy iOS Kit and its files.
-- Tutorial: https://ubuntu.com/tutorials/create-a-usb-stick-on-windows
-    - Make sure to set the Persistent partition size to enable Persistent Storage. You may set this to the maximum.
-    - For older systems, it is recommended to use a lightweight variant of Ubuntu like Linux Mint XFCE, Xubuntu, Lubuntu.
-    - For older versions of Rufus (3.22), do not use the latest Ubuntu since persistent storage will be broken. Use 22.04 (or Mint 21) instead.
+- **Версии iOKit-Legacy для Windows не существует. Она никогда не будет поддерживаться.**
+- **Пользователям Windows следует вместо этого использовать iOKit-Legacy на Linux или macOS.**
+- Вы можете легко создать live-USB с Ubuntu с помощью таких инструментов, как [Rufus](https://rufus.ie/). Обязательно включите [Persistent Storage](https://www.linuxuprising.com/2019/08/rufus-creating-persistent-storage-live.html) (постоянное хранилище) либо используйте другой USB-накопитель для хранения iOKit-Legacy и его файлов.
+- Руководство: https://ubuntu.com/tutorials/create-a-usb-stick-on-windows
+    - Обязательно задайте размер Persistent-раздела, чтобы включить Persistent Storage. Можно указать максимальный размер.
+    - Для старых систем рекомендуется использовать лёгкие варианты Ubuntu, такие как Linux Mint XFCE, Xubuntu, Lubuntu.
+    - Для старых версий Rufus (3.22) не используйте последнюю Ubuntu, так как постоянное хранилище работать не будет. Используйте вместо неё 22.04 (или Mint 21).
 
-## A7 devices
-- Do not use USB-C to lightning cables. Use USB-A to lightning cables only. You may use a USB-A to USB-C adapter if needed.
-- Entering pwnDFU mode can fail a lot on Linux especially for A7 devices.
-- Entering pwnDFU mode will likely fail on devices running AMD CPUs.
-- If the script cannot find your device in pwnREC mode or gets stuck, you may have to start over by [force restarting](https://support.apple.com/guide/iphone/iph8903c3ee6/ios) and re-entering recovery/DFU mode
-- Use an Intel or Apple Silicon PC/Mac as entering pwnDFU (checkm8) may be a lot more unreliable on devices with AMD CPUs
-- Because of Linux's low success rate with entering pwned DFU mode for A7 devices, you may have to get a machine running macOS to get your device to enter pwnDFU mode, or **[use iPwnder Lite for iOS](Pwning-Using-Another-iOS-Device)**
+## Устройства A7
+- Не используйте кабели USB-C–lightning. Используйте только кабели USB-A–lightning. При необходимости можно использовать адаптер USB-A — USB-C.
+- Вход в режим pwnDFU может часто не удаваться в Linux, особенно для устройств A7.
+- Вход в режим pwnDFU, скорее всего, не удастся на устройствах с процессорами AMD.
+- Если скрипт не может найти ваше устройство в режиме pwnREC или зависает, возможно, придётся начать сначала: [принудительно перезагрузить](https://support.apple.com/guide/iphone/iph8903c3ee6/ios) устройство и снова войти в режим recovery/DFU
+- Используйте ПК/Mac на Intel или Apple Silicon, так как вход в режим pwnDFU (checkm8) может быть намного менее надёжным на устройствах с процессорами AMD
+- Из-за низкой успешности входа в режим pwned DFU для устройств A7 в Linux вам, возможно, придётся взять машину с macOS, чтобы перевести устройство в режим pwnDFU, либо **[использовать iPwnder Lite для iOS](Pwning-Using-Another-iOS-Device)**
 
-## 32-bit devices
-- To make sure that SSH is successful, try these steps
-  - Reinstall OpenSSH/Dropbear, reboot and rejailbreak, then reinstall them again
-  - [You can also use kDFUApp to enter kDFU mode](#dfu-advanced-menu-kdfu-mode)
-- To devices with baseband, this script will restore your device with the latest baseband
-- This script can also be used to just enter kDFU mode for all supported devices
-- This script can work on virtual machines, but I will not provide support for them
-- If you get stuck in recovery mode after downgrading, or your device is unable to activate, try these steps:
-  - Restore back to the latest iOS version
-  - [Follow the steps for Clearing NVRAM](#clearing-nvram)
-  - If using Windows, use the Linux/macOS versions instead
-- There is an option to skip baseband update for downgrading. By default, this is enabled for iPad 2 and 3 cellular and other older devices. 
-    - This can be enabled for other supported devices by running `restore.sh` with `--disable-bbupdate`
-    - See [Baseband Update](Baseband-Update) page for more details
+## 32-битные устройства
+- Чтобы убедиться, что SSH работает, попробуйте эти шаги
+  - Переустановите OpenSSH/Dropbear, перезагрузитесь и снова сделайте джейлбрейк, затем снова переустановите их
+  - [Вы также можете использовать kDFUApp для входа в режим kDFU](#меню-dfu-advanced-режим-kdfu)
+- Для устройств с базбандом этот скрипт восстановит ваше устройство с последним базбандом
+- Этот скрипт также можно использовать только для входа в режим kDFU на всех поддерживаемых устройствах
+- Этот скрипт может работать на виртуальных машинах, но поддержки для них я не оказываю
+- Если вы застряли в режиме восстановления после даунгрейда или ваше устройство не может активироваться, попробуйте эти шаги:
+  - Восстановитесь обратно на последнюю версию iOS
+  - [Выполните шаги по очистке NVRAM](#очистка-nvram)
+  - Если вы используете Windows, используйте вместо этого версии для Linux/macOS
+- Есть опция пропуска обновления базбанда при даунгрейде. По умолчанию она включена для iPad 2 и 3 с сотовой связью и других старых устройств. 
+    - Её можно включить для других поддерживаемых устройств, запустив `restore.sh` с `--disable-bbupdate`
+    - Подробности см. на странице [Baseband Update](Baseband-Update)
 
-## Jailbreak Option for 32-bit devices
-- If you have problems with Cydia, remove the ultrasn0w repo, force close Cydia using the app switcher, then try opening Cydia again
-- If you cannot find Cydia in your home screen, try accessing Cydia through Safari with `cydia://` and install "Jailbreak App Icons Fix" package from my Cydia repo: https://lukezgd.github.io/repo/
-- If you have problems with being unable to open Cydia, you may have to restore back to latest, downgrade again with the Jailbreak Option disabled, then sideload/jailbreak manually.
-- For devices jailbroken with daibutsu and want to use Coolbooter Untetherer, apply this fix/workaround using MTerminal (Legacy iOS Kit already applies this by default):
+## Опция Jailbreak для 32-битных устройств
+- Если у вас проблемы с Cydia, удалите репозиторий ultrasn0w, принудительно закройте Cydia через переключатель приложений, затем снова попробуйте открыть Cydia
+- Если вы не можете найти Cydia на домашнем экране, попробуйте открыть Cydia через Safari с помощью `cydia://` и установите пакет «Jailbreak App Icons Fix» из моего репозитория Cydia: https://qwvexm.github.io/repo/
+- Если у вас проблемы с тем, что не удаётся открыть Cydia, возможно, придётся восстановиться обратно на последнюю версию, снова сделать даунгрейд с отключённой опцией Jailbreak Option, а затем выполнить сайдлоад/джейлбрейк вручную.
+- Для устройств с джейлбрейком daibutsu, которые хотят использовать Coolbooter Untetherer, примените это исправление/обходной путь с помощью MTerminal (iOKit-Legacy уже применяет его по умолчанию):
     ```
     su
     (enter password, default is 'alpine')
@@ -169,59 +169,59 @@ For 64-bit checkm8 devices compatible with pwned restores:
     touch /taig/taig
     ```
 
-## Custom IPSW names
-- The custom IPSWs generated may have letter/s at the end of the file name. Here is a list of what each letter means.
-- **A** - Stitched activation records
-- **B** - Baseband update is disabled and stitched baseband enabled
-- **D** - dead-bb flag is enabled
-- **G** - gasgauge-patch/multipatch flag is enabled
-- **H** - Hacktivate option is enabled
-- **J** - Jailbreak option is enabled
-- **L** - Custom logo and/or recovery image is used
-- **N** - NOR flash IPSW for powdersn0w (used for 4.2.1 and lower targets)
-- **O** - For old bootrom iPod touch 2nd gen
-- **P** - powdersn0w (7.1.x base) (or 5.1.1 for iPad 1/touch 3)
-- **P0** - powdersn0w (7.0.x base)
-- **P6** - DRA v6
-- **T** - Tethered downgrade
-- **V** - Verbose boot option is enabled
+## Имена кастомных IPSW
+- У сгенерированных кастомных IPSW в конце имени файла могут быть буквы. Ниже приведён список того, что означает каждая буква.
+- **A** — вшитые (stitched) записи активации
+- **B** — обновление базбанда отключено и включён вшитый (stitched) базбанд
+- **D** — включён флаг dead-bb
+- **G** — включён флаг gasgauge-patch/multipatch
+- **H** — включена опция Hacktivate
+- **J** — включена опция Jailbreak
+- **L** — используется кастомный логотип и/или образ recovery
+- **N** — NOR flash IPSW для powdersn0w (используется для целевых версий 4.2.1 и ниже)
+- **O** — для iPod touch 2-го поколения с old bootrom
+- **P** — powdersn0w (основа 7.1.x) (или 5.1.1 для iPad 1/touch 3)
+- **P0** — powdersn0w (основа 7.0.x)
+- **P6** — DRA v6
+- **T** — tethered-даунгрейд
+- **V** — включена опция verbose boot
 
-## DFU Advanced Menu for 32-bit devices
-- For this section, A6(X) refers to iPhone 5 and iPad 4 devices, while A5(X) refers to the rest of the supported 32-bit devices.
-- Here are the other options for 32-bit devices:
-    - A5(X) devices: Place your iOS device in **pwnDFU mode**. You need an Arduino+USB Host Shield or Pi Pico to do so. More details here: [checkm8-a5](checkm8-a5)
-    - A6(X) devices: Place your iOS device in **Recovery or DFU mode**. The script will then place the device in pwnDFU mode for you using ipwnder.
-    - Because of Linux's low success rate with entering pwned DFU mode for A6 devices, you may have to get a machine running macOS to get your device to enter pwnDFU mode, or **[use iPwnder Lite for iOS](Pwning-Using-Another-iOS-Device)**
-    - Place your iOS device in **kDFU mode**. More details below: [DFU Advanced Menu (kDFU mode)](#dfu-advanced-menu-kdfu-mode)
-    - After placing the device in the required mode, [proceed to "A6(X) device, not jailbroken"](Restore-32-bit-device)
+## Меню DFU Advanced для 32-битных устройств
+- В этом разделе A6(X) означает iPhone 5 и iPad 4, а A5(X) — остальные поддерживаемые 32-битные устройства.
+- Вот другие опции для 32-битных устройств:
+    - Устройства A5(X): переведите ваше iOS-устройство в **режим pwnDFU**. Для этого вам нужны Arduino+USB Host Shield или Pi Pico. Подробности здесь: [checkm8-a5](checkm8-a5)
+    - Устройства A6(X): переведите ваше iOS-устройство в **режим Recovery или DFU**. Затем скрипт сам переведёт устройство в режим pwnDFU с помощью ipwnder.
+    - Из-за низкой успешности входа в режим pwned DFU для устройств A6 в Linux вам, возможно, придётся взять машину с macOS, чтобы перевести устройство в режим pwnDFU, либо **[использовать iPwnder Lite для iOS](Pwning-Using-Another-iOS-Device)**
+    - Переведите ваше iOS-устройство в **режим kDFU**. Подробности ниже: [Меню DFU Advanced (режим kDFU)](#меню-dfu-advanced-режим-kdfu)
+    - После перевода устройства в нужный режим [перейдите к «A6(X) device, not jailbroken»](Restore-32-bit-device)
 
-## DFU Advanced Menu (kDFU mode)
-- Select the "kDFU mode" option if your device is already in kDFU mode.
-- Example of this is selecting "Enter kDFU Mode" option of Legacy iOS Kit, or using kDFUApp by tihmstar.
-- kDFUApp can be installed from my repo: https://lukezgd.github.io/repo/
-- For installation instructions, [follow "All devices, jailbroken on iOS 9 or lower (alternative)"](Restore-32-bit-device)
-- Some devices are not supported by kDFUApp. To add support for more devices and iOS versions, make sure to also install "kDFUApp Bundles" from my repo
-- kDFUApp works on iOS versions 6.0 to 9.3.6. Other versions are not supported. Use Legacy iOS Kit's kDFU utility instead: Useful Utilities -> Enter kDFU mode
+## Меню DFU Advanced (режим kDFU)
+- Выберите опцию «kDFU mode», если ваше устройство уже находится в режиме kDFU.
+- Пример этого — выбор опции «Enter kDFU Mode» в iOKit-Legacy или использование kDFUApp от tihmstar.
+- kDFUApp можно установить из моего репозитория: https://qwvexm.github.io/repo/
+- Инструкции по установке: [следуйте разделу «All devices, jailbroken on iOS 9 or lower (alternative)»](Restore-32-bit-device)
+- Некоторые устройства не поддерживаются kDFUApp. Чтобы добавить поддержку большего числа устройств и версий iOS, обязательно также установите «kDFUApp Bundles» из моего репозитория
+- kDFUApp работает на версиях iOS с 6.0 по 9.3.6. Другие версии не поддерживаются. Используйте вместо него утилиту kDFU из iOKit-Legacy: Useful Utilities -> Enter kDFU mode
 
-## Using manually saved SHSH blobs
-- Restoring to other versions with saved SHSH blobs is done with the "Other (Use SHSH Blobs)" Restore/Downgrade option. This will ask for the IPSW and SHSH files for the version that you want to downgrade to.
+## Использование вручную сохранённых SHSH-блобов
+- Восстановление на другие версии с сохранёнными SHSH-блобами выполняется с помощью опции Restore/Downgrade «Other (Use SHSH Blobs)». Она запросит IPSW- и SHSH-файлы для версии, до которой вы хотите выполнить даунгрейд.
 
-## Clearing NVRAM
-- This can be done using the Clear NVRAM option in "Useful Utilities."
-- For A5(X)/A6(X) devices, you can also do the following method below. Restore to the latest version first and jailbreak before proceeding.
-1. [Jailbreak your device](Jailbreaking).
-1. Install MTerminal or NewTerm from Cydia/Zebra
-1. Run these commands (you may have to repeat this step a few times):
+## Очистка NVRAM
+- Это можно сделать с помощью опции Clear NVRAM в «Useful Utilities».
+- Для устройств A5(X)/A6(X) также можно воспользоваться методом ниже. Сначала восстановитесь на последнюю версию и сделайте джейлбрейк, прежде чем продолжать.
+1. [Сделайте джейлбрейк вашего устройства](Jailbreaking).
+1. Установите MTerminal или NewTerm из Cydia/Zebra
+1. Выполните эти команды (возможно, этот шаг придётся повторить несколько раз):
     ```
     su
     (enter password, default is 'alpine')
     nvram -c
     sync
     ```
-1. Then you may try to downgrade/restore again
+1. Затем вы можете снова попробовать выполнить даунгрейд/восстановление
 
-## Running wikiproxy
-- Go to [running wikiproxy](running-wikiproxy)
+## Запуск wikiproxy
+- Перейдите на страницу [running wikiproxy](running-wikiproxy)
 
-## Restoring to iPhoneOS/iOS 2.x on macOS
-- Go to [usbmuxd usage on macOS](usbmuxd-usage-on-macOS)
+## Восстановление на iPhoneOS/iOS 2.x на macOS
+- Перейдите на страницу [usbmuxd usage on macOS](usbmuxd-usage-on-macOS)

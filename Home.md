@@ -1,33 +1,33 @@
-## Welcome to the Legacy iOS Kit wiki.
+## Добро пожаловать в вики iOKit-Legacy.
 
-- [**What is Legacy iOS Kit?**](https://github.com/LukeZGD/Legacy-iOS-Kit/blob/main/README.md#Legacy-iOS-Kit)
-- **Read the ["How to Use" wiki page](https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/How-to-Use) for usage instructions**
-- **Read the ["Troubleshooting" wiki page](https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Troubleshooting) for tips, frequent questions, and troubleshooting**
+- [**Что такое iOKit-Legacy?**](https://github.com/qwvexm/iOKit-Legacy/blob/main/README.md#iOKit-Legacy)
+- **Инструкции по использованию читайте на [вики-странице «How to Use»](https://github.com/qwvexm/iOKit-Legacy/wiki/How-to-Use)**
+- **Советы, частые вопросы и решение проблем читайте на [вики-странице «Troubleshooting»](https://github.com/qwvexm/iOKit-Legacy/wiki/Troubleshooting)**
 
-## Supported devices
-- [Identify your device here](https://ipsw.me/device-finder)
-- **iPhone 5C and iPad mini 3 devices are NOT supported by OTA downgrades**
-    - These devices still support restoring to other iOS versions with SHSH blobs, see below
-- See the table below for OTA downgrading support:
+## Поддерживаемые устройства
+- [Определите своё устройство здесь](https://ipsw.me/device-finder)
+- **iPhone 5C и iPad mini 3 НЕ поддерживаются для OTA-даунгрейда**
+    - Эти устройства по-прежнему можно восстановить на другие версии iOS с помощью SHSH-блобов, см. ниже
+- Поддержка OTA-даунгрейда приведена в таблице ниже:
 
 <table>
     <thead>
         <tr>
-            <th>Target Version</th>
-            <th>Supported Devices</th>
+            <th>Целевая версия</th>
+            <th>Поддерживаемые устройства</th>
         </tr>
     </thead>
     <tbody>
         <tr>
             <td rowspan=4>iOS 10.3.3</td>
-            <td><b>A7 devices:</b></td>
+            <td><b>Устройства A7:</b></td>
         </tr>
         <tr><td>iPhone 5S</td></tr>
         <tr><td>iPad Air 1</td></tr>
-        <tr><td>iPad mini 2 (except iPad4,6)</td></tr>
+        <tr><td>iPad mini 2 (кроме iPad4,6)</td></tr>
         <tr>
             <td rowspan=6>iOS 8.4.1</td>
-            <td><b>32-bit devices:</b></td>
+            <td><b>32-битные устройства:</b></td>
         </tr>
         <tr><td>iPhone 4S</td></tr>
         <tr><td>iPhone 5</td></tr>
@@ -38,53 +38,54 @@
             <td rowspan=2>iOS 6.1.3</td>
             <td>iPhone 4S</td>
         </tr>
-        <tr><td>iPad 2 (except iPad2,4)</td></tr>
+        <tr><td>iPad 2 (кроме iPad2,4)</td></tr>
     </tbody>
 </table>
 
-- Restoring with SHSH blobs, jailbreaking, and using SSH ramdisks are supported on the following devices:
+- Восстановление с помощью SHSH-блобов, джейлбрейк и использование SSH-рамдисков поддерживаются на следующих устройствах:
     - iPhone 2G, 3G, iPod touch 1
     - iPhone 3GS, 4, 4S, 5, 5C
     - iPad 1, 2, 3, 4, mini 1
     - iPod touch 2, 3, 4, 5
-- Restoring with SHSH blobs and using SSH Ramdisks are also supported on some 64-bit devices:
-    - iPhone 5S, 6, 6S, SE 2016, 7 (including Plus variants)
+- Восстановление с помощью SHSH-блобов и использование SSH-рамдисков также поддерживаются на некоторых 64-битных устройствах:
+    - iPhone 5S, 6, 6S, SE 2016, 7 (включая варианты Plus)
     - iPad Air 1, 2
     - iPad mini 2, 3, 4
     - iPod touch 6, 7
-    - Versions that can be restored to depend on SEP/BB compatibility
-    - Although SEP/BB compatibility does not matter anymore for A9(X)/A10(X) devices thanks to [turdus merula](https://sep.lol)
-- Restoring with iOS 14.3-15.x and 16.6+ SHSH blobs using futurerestore is also supported on these devices (SSH ramdisks not supported):
+    - Версии, на которые можно восстановиться, зависят от совместимости SEP/BB
+    - Хотя совместимость SEP/BB больше не имеет значения для устройств A9(X)/A10(X) благодаря [turdus merula](https://sep.lol)
+- Восстановление с помощью SHSH-блобов iOS 14.3–15.x и 16.6+ через futurerestore также поддерживается на этих устройствах (SSH-рамдиски не поддерживаются):
     - iPhone 8, X
     - iPad 5
-    - iPad Pro 9.7/12.9 1st gen
-- Restoring with **powdersn0w** is supported on the following devices and target version range:
-    - See the ["powdersn0w" wiki page](https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/powdersn0w)
-- Restoring **tethered** to any version is supported on the following devices:
-    - iPhone 4 (3,2 and 3,3), 4S, 5, 5C
+    - iPad Pro 9.7/12.9 1-го поколения
+- Восстановление с помощью **powdersn0w** поддерживается на следующих устройствах и в следующем диапазоне целевых версий:
+    - См. [вики-страницу «powdersn0w»](https://github.com/qwvexm/iOKit-Legacy/wiki/powdersn0w)
+- Восстановление **tethered** (с привязкой) на любую версию поддерживается на следующих устройствах:
+    - iPhone 4 (3,2 и 3,3), 4S, 5, 5C
     - iPad 2, 3, 4, mini 1
     - iPod touch 3, 4, 5
-- Restoring to other unsigned versions without blobs is supported on the following devices and target version range:
-    - iPhone 2G, 3G, 3GS, iPod touch 1, touch 2 - All versions are supported
-    - Lowest downgradable version is 2.0. Going to 1.x does not work
-    - For jailbreaking support, see below
-- [Restoring the iPod touch 3rd gen and iPad 1 to iOS 6 (and also iOS 7 for iPad 1) untethered](https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/touch3-ios6)
-- [Restoring the iPod touch 4th gen to iOS 7 tethered](https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/touch4-ios7)
-- Jailbreaking for 32-bit devices and versions support:
-    - iPhone 2G and touch 1 - 3.1.3 only
-    - iPhone 3G and touch 2 - 4.2.1, 4.1, and 3.1.3
-    - iPhone 3GS - All versions are supported (all release versions from 3.0 to 6.1.6)
-    - Other devices - All versions from 3.1.3 to 9.3.4 are supported, with some exceptions
-    - For more details, go to the ["Jailbreaking" wiki page](https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Jailbreaking)
+- Восстановление на другие неподписываемые версии без блобов поддерживается на следующих устройствах и в следующем диапазоне целевых версий:
+    - iPhone 2G, 3G, 3GS, iPod touch 1, touch 2 — поддерживаются все версии
+    - Минимальная версия для даунгрейда — 2.0. Переход на 1.x не работает
+    - Поддержка джейлбрейка — см. ниже
+- [Восстановление iPod touch 3-го поколения и iPad 1 на iOS 6 (а для iPad 1 — также на iOS 7) в untethered-режиме](https://github.com/qwvexm/iOKit-Legacy/wiki/touch3-ios6)
+- [Восстановление iPod touch 4-го поколения на iOS 7 в tethered-режиме](https://github.com/qwvexm/iOKit-Legacy/wiki/touch4-ios7)
+- Поддержка джейлбрейка для 32-битных устройств и версий:
+    - iPhone 2G и touch 1 — только 3.1.3
+    - iPhone 3G и touch 2 — 4.2.1, 4.1 и 3.1.3
+    - iPhone 3GS — поддерживаются все версии (все релизные версии от 3.0 до 6.1.6)
+    - Остальные устройства — поддерживаются все версии от 3.1.3 до 9.3.4, с некоторыми исключениями
+    - Подробности — на [вики-странице «Jailbreaking»](https://github.com/qwvexm/iOKit-Legacy/wiki/Jailbreaking)
 
-## Supported OS versions/distros
+## Поддерживаемые версии ОС/дистрибутивы
 
-#### Supported architectures: x86_64, arm64
+#### Поддерживаемые архитектуры: x86_64, arm64
 
-- **macOS** 10.11 and newer
-    - macOS 12.6 and newer recommended
-- [**Ubuntu**](https://ubuntu.com/) 22.04 and newer, and Ubuntu-based distros like [Linux Mint](https://www.linuxmint.com/)
-- [**Fedora**](https://getfedora.org/) 40 and newer, [Atomic Desktop](https://fedoraproject.org/atomic-desktops/) (Silverblue, Kinoite, [Bazzite](https://bazzite.gg/), etc.) also supported
-- [**Debian**](https://www.debian.org/) 12 Bookworm and newer, Sid, and Debian-based distros
-- [**Arch Linux**](https://www.archlinux.org/) and Arch-based distros like [CachyOS](https://cachyos.org) and [SteamOS](https://store.steampowered.com/steamos/)
-- Less tested distros: [**openSUSE Tumbleweed**](https://get.opensuse.org/tumbleweed/), [**Gentoo**](https://www.gentoo.org/), [**Void Linux**](https://voidlinux.org/)
+- **macOS** 10.11 и новее
+    - Рекомендуется macOS 12.6 и новее
+- [**Ubuntu**](https://ubuntu.com/) 22.04 и новее, а также дистрибутивы на основе Ubuntu, например [Linux Mint](https://www.linuxmint.com/)
+- [**Fedora**](https://getfedora.org/) 40 и новее, также поддерживаются [Atomic Desktop](https://fedoraproject.org/atomic-desktops/) (Silverblue, Kinoite, [Bazzite](https://bazzite.gg/) и др.)
+- [**Debian**](https://www.debian.org/) 12 Bookworm и новее, Sid, а также дистрибутивы на основе Debian
+- [**Arch Linux**](https://www.archlinux.org/) и дистрибутивы на основе Arch, например [CachyOS](https://cachyos.org) и [SteamOS](https://store.steampowered.com/steamos/)
+- Менее протестированные дистрибутивы: [**openSUSE Tumbleweed**](https://get.opensuse.org/tumbleweed/), [**Gentoo**](https://www.gentoo.org/), [**Void Linux**](https://voidlinux.org/)
+#### [Наверх](#)

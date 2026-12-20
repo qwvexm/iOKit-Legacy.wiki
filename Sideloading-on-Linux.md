@@ -1,31 +1,31 @@
-**Sideloading on Linux** can be a confusing task for new users, especially since some known tools like AltServer and Sideloadly are not available. 
+**Сайдлоад в Linux (Sideloading on Linux)** может быть непростой задачей для новых пользователей, особенно потому, что некоторые известные инструменты, такие как AltServer и Sideloadly, недоступны. 
 
-Because of this, Legacy iOS Kit provides the **Sideload IPA** option on the main menu. This way, users can easily sideload apps to their devices with their Apple IDs. This option is also not limited to Linux users, macOS users can use it too.
+Поэтому iOKit-Legacy предоставляет в главном меню опцию **Sideload IPA**. Так пользователи могут легко делать сайдлоад приложений на свои устройства со своими Apple ID. Эта опция не ограничена только пользователями Linux — ею могут пользоваться и пользователи macOS.
 
-This option can especially be useful for sideloading jailbreak apps for iOS 8 and lower where sideloading typically does not work properly.
+Эта опция может быть особенно полезна для сайдлоада приложений для джейлбрейка на iOS 8 и ниже, где сайдлоад обычно не работает должным образом.
 
-The Sideload IPA option makes use of [Plumesign](https://github.com/claration/Impactor).
+Опция Sideload IPA использует [Plumesign](https://github.com/claration/Impactor).
 
-For more details on sideloading jailbreak apps, go to [Jailbreaking#sideload-method](Jailbreaking#sideload-method). If you are already jailbroken, install AppSync Unified and go to [Install IPA AppSync](Install-IPA-AppSync) instead.
+Подробнее о сайдлоаде приложений для джейлбрейка — в [Jailbreaking#sideload-method](Jailbreaking#sideload-method). Если на вашем устройстве уже выполнен джейлбрейк, установите AppSync Unified и перейдите вместо этого в [Install IPA AppSync](Install-IPA-AppSync).
 
-## Requirements
+## Требования
 
-- Device must be on iOS 6 or newer
-    - Also make sure that your iOS device is connected to the Internet
-    - This supports even the newest devices such as the iPhone Duo. It may be better to use [PlumeImpactor](https://github.com/khcrysalis/PlumeImpactor) instead but this uses Plumesign from the same project anyway
+- На устройстве должна быть iOS 6 или новее
+    - Также убедитесь, что ваше iOS-устройство подключено к интернету
+    - Это поддерживает даже самые новые устройства, такие как iPhone Duo. Возможно, лучше использовать вместо этого [PlumeImpactor](https://github.com/khcrysalis/PlumeImpactor), но он в любом случае использует Plumesign из того же проекта
 - Apple ID
-- IPA to sideload to device
-    - For jailbreak IPAs, go to [Jailbreaking#sideload-method](Jailbreaking#sideload-method)
+- IPA для сайдлоада на устройство
+    - IPA для джейлбрейка смотрите в [Jailbreaking#sideload-method](Jailbreaking#sideload-method)
 
-## Usage
+## Использование
 
-1. Run Legacy iOS Kit: `./restore.sh`
-1. Select "Sideload IPA" option
-1. Select Manage Plumesign Accounts -> Add Account.
-1. Enter your Apple ID and password. Your Apple ID and password will only be sent to Apple servers.
-1. Enter two factor authentication code if required.
-1. Go back and proceed to "Select IPA"
-1. Select the IPA to sideload, then select "Install IPA using Plumesign"
-1. When the "Trust this Computer" pop-up shows on the device, select "Trust."
-1. Done! Your selected IPA should be sideloaded successfully to the device.
-    - For iOS 9 and newer, you need to trust the app by going to Settings -> General -> Profiles/Device Management
+1. Запустите iOKit-Legacy: `./restore.sh`
+1. Выберите опцию «Sideload IPA»
+1. Выберите Manage Plumesign Accounts -> Add Account.
+1. Введите ваш Apple ID и пароль. Ваш Apple ID и пароль будут отправлены только на серверы Apple.
+1. При необходимости введите код двухфакторной аутентификации.
+1. Вернитесь назад и перейдите к «Select IPA»
+1. Выберите IPA для сайдлоада, затем выберите «Install IPA using Plumesign»
+1. Когда на устройстве появится всплывающее окно «Trust this Computer» («Доверять этому компьютеру»), выберите «Trust» («Доверять»).
+1. Готово! Выбранный вами IPA должен быть успешно установлен на устройство через сайдлоад.
+    - Для iOS 9 и новее необходимо доверять приложению в Settings -> General -> Profiles/Device Management

@@ -1,26 +1,26 @@
-**App Management** is an option in Legacy iOS Kit where users can do the following:
+**App Management** — это опция в iOKit-Legacy, с помощью которой пользователи могут делать следующее:
 
-- **Install IPA (appinst)**: Install IPA file(s) to the device using appinst.
-    - This is recommended option for installing IPAs. It uses appinst thru SSH instead of ideviceinstaller.
-    - appinst requires AppSync Unified, which requires iOS 5 and newer. 
-- [Install IPA (ideviceinstaller)](Install-IPA-AppSync): Install IPA file(s) to the device.
-    - Installing cracked apps require AppSync to be installed.
-    - Signed IPA files do not need AppSync.
-- Dump App as IPA: Dump apps from the device into IPA files.
-    - This requires a jailbreak and OpenSSH to be installed on the device.
-    - There is also the option to Dump All Apps as IPA, to dump all user installed apps.
-- List Apps: List the installed apps on the device, whether user apps, system apps, or both.
+- **Install IPA (appinst)**: установка IPA-файла(ов) на устройство с помощью appinst.
+    - Это рекомендуемый способ установки IPA. Он использует appinst через SSH вместо ideviceinstaller.
+    - appinst требует AppSync Unified, для которого нужна iOS 5 и новее. 
+- [Install IPA (ideviceinstaller)](Install-IPA-AppSync): установка IPA-файла(ов) на устройство.
+    - Для установки взломанных (cracked) приложений требуется установленный AppSync.
+    - Подписанным IPA-файлам AppSync не нужен.
+- Dump App as IPA: выгрузка приложений с устройства в IPA-файлы.
+    - Для этого требуется джейлбрейк и установленный на устройстве OpenSSH.
+    - Также есть опция Dump All Apps as IPA, чтобы выгрузить все установленные пользователем приложения.
+- List Apps: вывод списка установленных на устройстве приложений — пользовательских, системных или всех сразу.
 
-## Notes
-- Thanks to rcky844 for the contribution of the Dump App as IPA feature.
-- The default IPA dumping tool used for this is ipainstaller.
-- For iOS 5 to 12.0.x, there are two options for dumping apps: ipainstaller and Clutch.
-    - Choose ipainstaller over Clutch for dumping most apps.
-    - However, Clutch may dump some apps better, albeit with lower success rates.
-- Dumped IPA files are stored in `saved/applications`
-- Tools used for dumping IPA - forks by rcky844
+## Примечания
+- Благодарность rcky844 за вклад в виде функции Dump App as IPA.
+- Инструмент для выгрузки IPA по умолчанию — ipainstaller.
+- Для iOS 5–12.0.x есть два варианта выгрузки приложений: ipainstaller и Clutch.
+    - Для выгрузки большинства приложений выбирайте ipainstaller, а не Clutch.
+    - Однако Clutch может лучше выгрузить некоторые приложения, хотя и с меньшим процентом успеха.
+- Выгруженные IPA-файлы сохраняются в `saved/applications`
+- Инструменты, используемые для выгрузки IPA — форки от rcky844
     - [ipainstaller](https://github.com/rcky844/ipainstaller)
     - [Clutch](https://github.com/rcky844/Clutch)
-- Installing apps: For those on iOS 14+ and device is TrollStore/jailbreak capable, better use TrollStore or TrollStore Lite instead.
-- Dumping apps: For those on iOS 15+ and device is TrollStore/jailbreak capable, you may use TrollDecrypt or AppDump3 instead.
-- For more methods of dumping/cracking apps, go here: https://www.reddit.com/r/LegacyJailbreak/wiki/guides/crackingapps
+- Установка приложений: если у вас iOS 14+ и устройство поддерживает TrollStore/джейлбрейк, лучше используйте TrollStore или TrollStore Lite.
+- Выгрузка приложений: если у вас iOS 15+ и устройство поддерживает TrollStore/джейлбрейк, вы можете использовать TrollDecrypt или AppDump3.
+- Другие методы выгрузки/взлома приложений смотрите здесь: https://www.reddit.com/r/LegacyJailbreak/wiki/guides/crackingapps

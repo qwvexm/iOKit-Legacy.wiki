@@ -1,7 +1,7 @@
-Legacy iOS Kit can also be used to save 32-bit iOS devices' SHSH blobs from Cydia servers if there are any.
+iOKit-Legacy также можно использовать для сохранения SHSH-блобов 32-битных iOS-устройств с серверов Cydia, если они там есть.
 
-## Usage
+## Использование
 
-1. Connect your device to your PC/Mac.
-1. Start the script by running `restore.sh`
-1. Select Save SHSH Blobs -> Cydia Blobs
+1. Подключите ваше устройство к ПК/Mac.
+1. Запустите скрипт, выполнив `restore.sh`
+1. Выберите Save SHSH Blobs -> Cydia Blobs

@@ -1,11 +1,11 @@
-**Device Management** is an option in Legacy iOS Kit where users can do the following:
+**Device Management** — это опция в iOKit-Legacy, с помощью которой пользователи могут делать следующее:
 
-- Export Device Info: Gets device information (ideviceinfo) and writes it into a text file.
-- Export Battery Info: Gets battery information and writes it into a text file.
-- Shutdown Device: Power off the device.
-- Restart Device: Reboots the device.
-- Enter Recovery Mode: Puts the device in recovery mode.
+- Export Device Info: получает информацию об устройстве (ideviceinfo) и записывает её в текстовый файл.
+- Export Battery Info: получает информацию о батарее и записывает её в текстовый файл.
+- Shutdown Device: выключает устройство.
+- Restart Device: перезагружает устройство.
+- Enter Recovery Mode: переводит устройство в режим восстановления (recovery mode).
 
-## Notes
-- Exported data/battery info files are stored in `saved/info`
-- Exported battery info is in plist format. You may need to use a plist viewer to have a bettery view of the information. Or use a text editor and Find/Ctrl/Cmd+F to grab needed info like cycle count etc.
+## Примечания
+- Экспортированные файлы с информацией об устройстве/батарее хранятся в `saved/info`
+- Экспортированная информация о батарее имеет формат plist. Возможно, вам понадобится программа для просмотра plist, чтобы удобнее просматривать информацию. Либо используйте текстовый редактор и поиск (Find/Ctrl/Cmd+F), чтобы найти нужные данные, например количество циклов зарядки и т. п.

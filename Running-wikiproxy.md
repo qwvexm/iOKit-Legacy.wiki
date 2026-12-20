@@ -1,56 +1,56 @@
-### Checking for Python 3 on older macOS
+### Проверка наличия Python 3 на старых версиях macOS
 
-Go to [Python 3 on older macOS](Python-3-on-older-macOS)
+Перейдите на страницу [Python 3 on older macOS](Python-3-on-older-macOS)
 
 ---
 
-### Running wikiproxy manually
+### Ручной запуск wikiproxy
 
-Legacy iOS Kit automatically uses wikiproxy when firmware keys are needed, so these steps are only required if you want to run wikiproxy manually (for example, when using another application that requires firmware keys).
+iOKit-Legacy автоматически использует wikiproxy, когда нужны ключи прошивок, поэтому эти шаги требуются, только если вы хотите запустить wikiproxy вручную (например, при использовании другого приложения, которому нужны ключи прошивок).
 
-**It is not recommended to run wikiproxy manually if you will be using Legacy iOS Kit.**
+**Не рекомендуется запускать wikiproxy вручную, если вы будете использовать iOKit-Legacy.**
 
-### Running wikiproxy manually (Go)
+### Ручной запуск wikiproxy (Go)
 
-1. Download wikiproxy for your platform and architecture here: https://github.com/LukeZGD/wikiproxy-go/releases
-1. Extract the zip file and open a Terminal window.
-1. `cd` to the extract location and run `./main` (or `./main-ipw` for the iPhone wiki alternative)
-1. Leave wikiproxy running in that Terminal window.
+1. Скачайте wikiproxy для вашей платформы и архитектуры здесь: https://github.com/qwvexm/wikiproxy-go/releases
+1. Распакуйте zip-файл и откройте окно Терминала.
+1. Перейдите с помощью `cd` в каталог распаковки и выполните `./main` (или `./main-ipw` для альтернативы с iPhone Wiki)
+1. Оставьте wikiproxy запущенным в этом окне Терминала.
 
-### Running wikiproxy manually (Python)
+### Ручной запуск wikiproxy (Python)
 
-1. Install wikiproxy:
+1. Установите wikiproxy:
 
    ```sh
    python3 -m pip install git+https://github.com/m1stadev/wikiproxy.git
    ```
 
-   Alternatively, if you have `pipx` installed:
+   Либо, если у вас установлен `pipx`:
 
    ```sh
    pipx install git+https://github.com/m1stadev/wikiproxy.git
    ```
 
-- **Note:** If you are using **Python 3.8 or 3.9**, or are running macOS 10.11 El Capitan, replace `m1stadev` with `LukeZGD` in the commands above. 
-    - The `LukeZGD` fork provides compatibility with older Python versions and legacy versions of macOS.
-    - The `LukeZGD` fork is compatible with Python versions 3.8 to 3.13.
+- **Примечание:** если вы используете **Python 3.8 или 3.9** либо работаете на macOS 10.11 El Capitan, замените `m1stadev` на `qwvexm` в командах выше. 
+    - Форк `qwvexm` обеспечивает совместимость со старыми версиями Python и устаревшими версиями macOS.
+    - Форк `qwvexm` совместим с версиями Python с 3.8 по 3.13.
 
-2. Start wikiproxy:
+2. Запустите wikiproxy:
 
    ```sh
    wikiproxy
    ```
 
-   If the command is not found, run:
+   Если команда не найдена, выполните:
 
    ```sh
    source ~/.profile
    ```
 
-   If it is still not found, run it directly:
+   Если она всё ещё не найдена, запустите её напрямую:
 
    ```sh
    ~/.local/bin/wikiproxy
    ```
 
-3. Leave wikiproxy running in that Terminal window.
+3. Оставьте wikiproxy запущенным в этом окне Терминала.

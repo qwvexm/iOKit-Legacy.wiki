@@ -1,164 +1,164 @@
-Legacy iOS Kit supports restoring, jailbreaking, and booting SSH ramdisks on the Apple TV 2 and Apple TV 3, along with other device-specific utilities.
+iOKit-Legacy поддерживает восстановление, джейлбрейк и загрузку SSH-рамдисков на Apple TV 2 и Apple TV 3, а также другие утилиты для конкретных устройств.
 
-Using a genuine Apple Remote is recommended for the jailbreak procedure. While [it is possible to jailbreak the device without one](#jailbreaking-without-a-genuine-apple-remote), this requires an additional step involving a DFU IPSW restore.
+Для процедуры джейлбрейка рекомендуется использовать оригинальный пульт Apple Remote. Хотя [джейлбрейк возможен и без него](#джейлбрейк-без-оригинального-apple-remote), для этого потребуется дополнительный шаг с восстановлением DFU IPSW.
 
-For **AppleTV3,1** devices, additional hardware is required to use [checkm8-a5](checkm8-a5).
+Для устройств **AppleTV3,1** для использования [checkm8-a5](checkm8-a5) требуется дополнительное оборудование.
 
-There are several things you can do with these supported Apple TV devices using Legacy iOS Kit. The following sections cover the available jailbreak methods and other utilities.
+С помощью iOKit-Legacy на этих поддерживаемых устройствах Apple TV можно делать несколько вещей. В следующих разделах описаны доступные методы джейлбрейка и другие утилиты.
 
-Credit goes to NSSpiral for [blackb0x](https://github.com/NSSpiral/blackb0x) and the resources it provides, which are utilized by Legacy iOS Kit.
+Благодарность NSSpiral за [blackb0x](https://github.com/NSSpiral/blackb0x) и предоставляемые им ресурсы, которые использует iOKit-Legacy.
 
-## Table of Contents
+## Содержание
 
-- [Entering DFU mode](#entering-dfu-mode)
-- [Jailbreaking with ramdisk](#jailbreaking-with-ramdisk)
-- [Verifying the jailbreak](#verifying-the-jailbreak)
-- [Connecting to SSH over Wi-Fi](#connecting-to-ssh-over-wi-fi)
-- [Jailbreaking with a custom IPSW](#jailbreaking-with-a-custom-ipsw)
-- [Jailbreaking without a genuine Apple Remote](#jailbreaking-without-a-genuine-apple-remote)
-- [Post-jailbreak setup](#post-jailbreak-setup)
-- [Activating Apple TV 2](#activating-apple-tv-2)
-- [Entering kDFU mode](#entering-kdfu-mode)
-- [Booting an SSH ramdisk](#booting-an-ssh-ramdisk)
+- [Вход в режим DFU](#вход-в-режим-dfu)
+- [Джейлбрейк с помощью рамдиска](#джейлбрейк-с-помощью-рамдиска)
+- [Проверка джейлбрейка](#проверка-джейлбрейка)
+- [Подключение по SSH через Wi-Fi](#подключение-по-ssh-через-wi-fi)
+- [Джейлбрейк с помощью кастомного IPSW](#джейлбрейк-с-помощью-кастомного-ipsw)
+- [Джейлбрейк без оригинального Apple Remote](#джейлбрейк-без-оригинального-apple-remote)
+- [Настройка после джейлбрейка](#настройка-после-джейлбрейка)
+- [Активация Apple TV 2](#активация-apple-tv-2)
+- [Вход в режим kDFU](#вход-в-режим-kdfu)
+- [Загрузка SSH-рамдиска](#загрузка-ssh-рамдиска)
 
-## Entering DFU mode
+## Вход в режим DFU
 
-For instructions on how to put your Apple TV into DFU mode, refer to this guide by ElcomSoft: https://blog.elcomsoft.com/2022/10/how-to-put-apple-tv-3-2012-2013-apple-tv-hd-2015-and-apple-tv-4k-2017-into-dfu/
+Инструкции по переводу Apple TV в режим DFU смотрите в этом руководстве от ElcomSoft: https://blog.elcomsoft.com/2022/10/how-to-put-apple-tv-3-2012-2013-apple-tv-hd-2015-and-apple-tv-4k-2017-into-dfu/
 
-Follow the instructions for the Apple TV 3.
+Следуйте инструкциям для Apple TV 3.
 
-## Jailbreaking with ramdisk
+## Джейлбрейк с помощью рамдиска
 
-This method uses a ramdisk to jailbreak the device. A genuine Apple Remote is required to enter DFU mode during the procedure.
+Этот метод использует рамдиск для джейлбрейка устройства. Для входа в режим DFU в ходе процедуры требуется оригинальный пульт Apple Remote.
 
-The device must be running **12H1006** or **10B809**. You can check by going to Settings -> General -> About.
+На устройстве должна быть установлена версия **12H1006** или **10B809**. Проверить это можно в разделе Settings -> General -> About.
 
-1. Launch Legacy iOS Kit:
+1. Запустите iOKit-Legacy:
    ```bash
    ./restore.sh
    ```
-2. Select **Jailbreak Device** from the main menu.
-3. Follow the instructions to enter DFU mode and pwned DFU mode.
-4. Wait for Legacy iOS Kit to complete the jailbreak. The device will reboot once the process is finished.
-5. Disconnect the USB cable to allow the Apple TV to boot normally.
+2. Выберите в главном меню **Jailbreak Device**.
+3. Следуйте инструкциям, чтобы войти в режим DFU и pwned DFU.
+4. Дождитесь, пока iOKit-Legacy завершит джейлбрейк. После окончания процесса устройство перезагрузится.
+5. Отключите USB-кабель, чтобы Apple TV загрузилась в обычном режиме.
 
-## Verifying the jailbreak
+## Проверка джейлбрейка
 
-You can verify whether the device has been successfully jailbroken by attempting to connect to its SSH shell over USB.
+Вы можете проверить, успешно ли выполнен джейлбрейк устройства, попытавшись подключиться к его SSH-оболочке по USB.
 
-1. Connect the Apple TV to your computer using a micro-USB cable.
-2. Launch Legacy iOS Kit:
+1. Подключите Apple TV к компьютеру с помощью кабеля micro-USB.
+2. Запустите iOKit-Legacy:
    ```bash
    ./restore.sh
    ```
-3. Navigate to **Data Management -> Connect to SSH**.
-4. If the device is jailbroken and SSH is accessible, Legacy iOS Kit should proceed to an SSH shell.
+3. Перейдите в **Data Management -> Connect to SSH**.
+4. Если на устройстве выполнен джейлбрейк и SSH доступен, iOKit-Legacy должен открыть SSH-оболочку.
 
-**Note for 10B809:** The SSH connection may fail even if the device is already jailbroken. If this happens, reboot the Apple TV by navigating to **Misc Utilities -> Restart Device**, then try connecting to SSH again.
+**Примечание для 10B809:** SSH-подключение может не удаваться, даже если джейлбрейк уже выполнен. В этом случае перезагрузите Apple TV, выбрав **Misc Utilities -> Restart Device**, и снова попробуйте подключиться по SSH.
 
-## Connecting to SSH over Wi-Fi
+## Подключение по SSH через Wi-Fi
 
-You can also connect to your jailbroken Apple TV over Wi-Fi without keeping it connected to your computer via USB.
+Вы также можете подключиться к Apple TV с джейлбрейком через Wi-Fi, не держа её подключённой к компьютеру по USB.
 
-Make sure the Apple TV is connected to a Wi-Fi network first. You can find its IP address under **Settings -> General -> About**.
+Сначала убедитесь, что Apple TV подключена к сети Wi-Fi. Её IP-адрес можно найти в разделе **Settings -> General -> About**.
 
-1. Launch Legacy iOS Kit without connecting a device:
+1. Запустите iOKit-Legacy без подключения устройства:
    ```bash
    ./restore.sh --no-device
    ```
-2. Navigate to **Data Management -> Connect to SSH**.
-3. Enter the SSH password and the Apple TV's IP address when prompted.
-4. If the device is jailbroken and SSH is accessible over the network, Legacy iOS Kit should proceed to an SSH shell.
+2. Перейдите в **Data Management -> Connect to SSH**.
+3. Когда появится запрос, введите SSH-пароль и IP-адрес Apple TV.
+4. Если на устройстве выполнен джейлбрейк и SSH доступен по сети, iOKit-Legacy должен открыть SSH-оболочку.
 
-## Jailbreaking with a custom IPSW
+## Джейлбрейк с помощью кастомного IPSW
 
-This method involves creating and restoring a custom IPSW to jailbreak the device.
+Этот метод заключается в создании и восстановлении кастомного IPSW для джейлбрейка устройства.
 
-1. Launch Legacy iOS Kit:
+1. Запустите iOKit-Legacy:
    ```bash
    ./restore.sh
    ```
-2. Select **Restore/Downgrade**.
-4. Choose the appropriate firmware for your device:
+2. Выберите **Restore/Downgrade**.
+4. Выберите подходящую прошивку для вашего устройства:
    - **Apple TV 2:** 6.1.4
-   - **Apple TV 3:** Latest iOS (8.4.4)
-5. Download and select the corresponding IPSW.
-6. Select **Start Restore**.
-7. Follow the instructions to enter DFU mode and pwned DFU mode.
-8. Wait for the restore process to complete.
+   - **Apple TV 3:** последняя iOS (8.4.4)
+5. Скачайте и выберите соответствующий IPSW.
+6. Выберите **Start Restore**.
+7. Следуйте инструкциям, чтобы войти в режим DFU и pwned DFU.
+8. Дождитесь завершения процесса восстановления.
 
-## Jailbreaking without a genuine Apple Remote
+## Джейлбрейк без оригинального Apple Remote
 
-Without a genuine Apple Remote, entering the required DFU mode can be difficult. Legacy iOS Kit provides an alternative by allowing you to restore a DFU IPSW, which forces the device into DFU mode.
+Без оригинального пульта Apple Remote войти в необходимый режим DFU может быть сложно. iOKit-Legacy предлагает альтернативу: вы можете восстановить DFU IPSW, который принудительно переводит устройство в режим DFU.
 
-Once the device is in DFU mode, you can proceed with the **Jailbreaking with a custom IPSW** method.
+Когда устройство окажется в режиме DFU, можно переходить к методу **Джейлбрейк с помощью кастомного IPSW**.
 
-1. Launch Legacy iOS Kit:
+1. Запустите iOKit-Legacy:
    ```bash
    ./restore.sh
    ```
-2. Select **Restore/Downgrade**.
-3. Select **DFU IPSW**.
-4. Confirm that you want to restore the DFU IPSW and enter recovery mode.
-5. Wait for the restore attempt to finish.
+2. Выберите **Restore/Downgrade**.
+3. Выберите **DFU IPSW**.
+4. Подтвердите, что хотите восстановить DFU IPSW и войти в режим восстановления (recovery mode).
+5. Дождитесь завершения попытки восстановления.
 
-**Note:** The restore process is expected to fail. This is normal. Once the process finishes, the device should be in DFU mode.
+**Примечание:** Ожидается, что процесс восстановления завершится ошибкой. Это нормально. Когда процесс завершится, устройство должно находиться в режиме DFU.
 
-To verify this, power cycle the Apple TV, reconnect it to your computer via USB, and launch Legacy iOS Kit.
+Чтобы убедиться в этом, перезагрузите Apple TV по питанию, снова подключите её к компьютеру по USB и запустите iOKit-Legacy.
 
-Once the device is in DFU mode, proceed with the [**Jailbreaking with a custom IPSW**](#jailbreaking-with-a-custom-ipsw) instructions above.
+Когда устройство окажется в режиме DFU, продолжайте по инструкции [**Джейлбрейк с помощью кастомного IPSW**](#джейлбрейк-с-помощью-кастомного-ipsw), приведённой выше.
 
-## Post-jailbreak setup
+## Настройка после джейлбрейка
 
-After completing either jailbreak method, the device will be jailbroken with SSH access available. However, additional setup is required to install packages and Kodi.
+После завершения любого из методов джейлбрейка на устройстве будет выполнен джейлбрейк и станет доступен SSH. Однако для установки пакетов и Kodi требуется дополнительная настройка.
 
-1. Connect to the device via SSH over USB or Wi-Fi using the instructions above.
-2. Once connected to the SSH shell, run:
+1. Подключитесь к устройству по SSH через USB или Wi-Fi, следуя инструкциям выше.
+2. Оказавшись в SSH-оболочке, выполните:
    ```bash
    /var/atv/setup.sh
    ```
-3. Wait for the setup script to finish. Kodi should then be available on the Apple TV home screen.
+3. Дождитесь завершения скрипта настройки. После этого Kodi должен появиться на главном экране Apple TV.
 
-## Activating Apple TV 2
+## Активация Apple TV 2
 
-On-device activation is not working on the Apple TV 2. Instead, you can use Legacy iOS Kit's **Attempt Activation** option from the main menu.
+Активация на самом устройстве на Apple TV 2 не работает. Вместо этого вы можете использовать опцию **Attempt Activation** из главного меню iOKit-Legacy.
 
-1. Connect the Apple TV 2 to your computer via USB.
-2. Launch Legacy iOS Kit:
+1. Подключите Apple TV 2 к компьютеру по USB.
+2. Запустите iOKit-Legacy:
    ```bash
    ./restore.sh
    ```
-3. Select **Attempt Activation** from the main menu.
+3. Выберите **Attempt Activation** в главном меню.
 
-## Entering kDFU mode
+## Вход в режим kDFU
 
-Once the device is jailbroken, you can enter kDFU mode. This is especially useful for users without a genuine Apple Remote, as it allows you to restore a jailbroken IPSW without having to restore a DFU IPSW again.
+После джейлбрейка устройства вы можете войти в режим kDFU. Это особенно полезно для пользователей без оригинального пульта Apple Remote, поскольку позволяет восстановить IPSW с джейлбрейком, не восстанавливая DFU IPSW повторно.
 
-1. Launch Legacy iOS Kit:
+1. Запустите iOKit-Legacy:
    ```bash
    ./restore.sh
    ```
-2. Navigate to **Useful Utilities -> Enter kDFU Mode**.
-3. Enter the SSH password when prompted.
-4. Disconnect and reconnect the USB cable when instructed.
-5. The device should now be in kDFU mode.
+2. Перейдите в **Useful Utilities -> Enter kDFU Mode**.
+3. Когда появится запрос, введите SSH-пароль.
+4. Когда будет предложено, отключите и снова подключите USB-кабель.
+5. Теперь устройство должно находиться в режиме kDFU.
 
-While in kDFU mode, you can [restore a jailbroken IPSW](#jailbreaking-with-a-custom-ipsw) or [boot an SSH ramdisk](#booting-an-ssh-ramdisk).
+В режиме kDFU вы можете [восстановить IPSW с джейлбрейком](#джейлбрейк-с-помощью-кастомного-ipsw) или [загрузить SSH-рамдиск](#загрузка-ssh-рамдиска).
 
-To use these features, launch Legacy iOS Kit with the following argument:
+Чтобы использовать эти функции, запустите iOKit-Legacy со следующим аргументом:
 
 ```bash
 ./restore.sh --pwned-dfu
 ```
 
-## Booting an SSH ramdisk
+## Загрузка SSH-рамдиска
 
-You can also use an SSH ramdisk to access the device for other maintenance and troubleshooting purposes.
+Вы также можете использовать SSH-рамдиск для доступа к устройству в целях обслуживания и устранения неполадок.
 
-1. Put the device into DFU, pwned DFU, or kDFU mode.
-2. Launch Legacy iOS Kit:
+1. Переведите устройство в режим DFU, pwned DFU или kDFU.
+2. Запустите iOKit-Legacy:
    ```bash
    ./restore.sh
    ```
-3. Navigate to **Useful Utilities -> SSH Ramdisk**.
-4. Follow the on-screen instructions to boot the ramdisk and connect to the device.
+3. Перейдите в **Useful Utilities -> SSH Ramdisk**.
+4. Следуйте инструкциям на экране, чтобы загрузить рамдиск и подключиться к устройству.

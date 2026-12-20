@@ -1,42 +1,42 @@
-The baseband that will be used for custom IPSW restores in Legacy iOS Kit will vary depending on the device and version, but it will be the latest baseband for most cases.
+Базбанд, который используется при восстановлении кастомных IPSW в iOKit-Legacy, зависит от устройства и версии, но в большинстве случаев это последний базбанд.
 
-For cases where baseband update is disabled, that means it will skip baseband flash during the restore and keep the current modem firmware.
+Если обновление базбанда отключено, это означает, что во время восстановления прошивка базбанда будет пропущена, а текущая прошивка модема сохранится.
 
-- **A4 and older devices**:
-    - Baseband update is disabled for all restores with some exceptions below
-    - If the device is restored to the latest version but with the jailbreak option disabled, latest baseband will be used
-    - iPhone 3G and 3GS: If the jailbreak option is disabled for iOS 4.1, the 4.1 baseband will attempt to flash. However, this will always fail (unless the baseband is on a lower version), and the device can/will be kicked out of recovery mode after the restore
-    - Note: Unlike redsn0w, Legacy iOS Kit does not support baseband downgrades or flashing iPad baseband for carrier unlocks like ultrasn0w.
-- **iPad 2 and 3 cellular**:
-    - Baseband update is disabled for all restores, except when updating to latest iOS 9.3.5/6 or when dead-bb flag is enabled.
+- **Устройства A4 и старше**:
+    - Обновление базбанда отключено для всех восстановлений, за некоторыми исключениями ниже
+    - Если устройство восстанавливается на последнюю версию, но с отключённой опцией джейлбрейка, будет использован последний базбанд
+    - iPhone 3G и 3GS: если для iOS 4.1 отключена опция джейлбрейка, будет предпринята попытка прошить базбанд 4.1. Однако она всегда будет завершаться неудачей (если только базбанд не более ранней версии), и устройство может/будет выброшено из режима восстановления после восстановления
+    - Примечание: в отличие от redsn0w, iOKit-Legacy не поддерживает даунгрейд базбанда и прошивку базбанда iPad для разблокировки от оператора, как это делает ultrasn0w.
+- **iPad 2 и 3 с сотовой связью**:
+    - Обновление базбанда отключено для всех восстановлений, кроме обновления до последней iOS 9.3.5/6 или случая, когда включён флаг dead-bb.
 - **iPhone 4S, 5, 5C, iPad 4, mini 1**:
-    - iOS 9.3.6/10.3.4 baseband will be used for all restores, except when disable-bbupdate or dead-bb flag is enabled. For more details regarding flags, go to [Troubleshooting#script-argumentsflags](Troubleshooting#script-argumentsflags)
-    - These are the only devices that support the "disable-bbupdate" flag.
-- **A7 devices**:
-    - (except iPad4,6) iOS 10.3.3 SEP and baseband will be used for 10.x restores
-    - Latest iOS 12.x SEP and baseband will be used for all other restores
-- **A8/A9/A10/A11 devices**:
-    - Latest iOS SEP/baseband/cryptex will be used for all restores
+    - Для всех восстановлений используется базбанд iOS 9.3.6/10.3.4, кроме случаев, когда включён флаг disable-bbupdate или dead-bb. Подробнее о флагах — в [Troubleshooting#script-argumentsflags](Troubleshooting#аргументыфлаги-скрипта)
+    - Это единственные устройства, поддерживающие флаг «disable-bbupdate».
+- **Устройства A7**:
+    - (кроме iPad4,6) для восстановлений на 10.x используются SEP и базбанд iOS 10.3.3
+    - Для всех остальных восстановлений используются SEP и базбанд последней iOS 12.x
+- **Устройства A8/A9/A10/A11**:
+    - Для всех восстановлений используются SEP/базбанд/cryptex последней iOS
 
-### Warning about disable-bbupdate
+### Предупреждение о disable-bbupdate
 
-- Warning: The "disable-bbupdate" flag does not always work in preserving baseband functionality. There is a chance of non-working baseband after the restore, so this option is considered as unreliable. Please do not enable this flag and use the latest baseband. Baseband version is pointless on these devices anyway.
-- See [issue #981](https://github.com/LukeZGD/Legacy-iOS-Kit/issues/981) for a possible workaround of the disable-bbupdate issue
-- The cutoff is said to be on iOS 7.1.1. For iOS 7.1.2 and newer, disable-bbupdate does not work properly
-- Also, if your device has been flashed with the latest baseband once, any baseband dumps of older versions will no longer work
+- Предупреждение: флаг «disable-bbupdate» не всегда помогает сохранить работоспособность базбанда. После восстановления базбанд может перестать работать, поэтому эта опция считается ненадёжной. Пожалуйста, не включайте этот флаг и используйте последний базбанд. На этих устройствах версия базбанда всё равно не имеет значения.
+- Возможный обходной путь для проблемы с disable-bbupdate см. в [issue #981](https://github.com/qwvexm/iOKit-Legacy/issues/981)
+- Считается, что граница проходит на iOS 7.1.1. Для iOS 7.1.2 и новее disable-bbupdate работает некорректно
+- Кроме того, если на ваше устройство хотя бы раз был прошит последний базбанд, любые дампы базбанда более старых версий больше работать не будут
 
-## More Information about Baseband
+## Дополнительная информация о базбанде
 
-Baseband device is the chipset that iOS devices use for all operations that require cellular antenna (such as cellular data.) For more info about this, go here: https://theapplewiki.com/wiki/Baseband_Device
+Baseband device (устройство базбанда) — это чипсет, который iOS-устройства используют для всех операций, требующих сотовой антенны (например, мобильной передачи данных). Подробнее об этом: https://theapplewiki.com/wiki/Baseband_Device
 
-Since the baseband operates separately, it has its own RAM, and more importantly its own firmware. Baseband firmware versions are called "baseband versions" or "modem firmware" and the latest firmware version is called "latest baseband."
+Поскольку базбанд работает отдельно, у него есть собственная оперативная память и, что важнее, собственная прошивка. Версии прошивки базбанда называются «версиями базбанда» или «прошивкой модема», а последняя версия прошивки называется «последним базбандом».
 
-First, the iPhone 2G. Baseband version does not matter with this, since its latest baseband can use BootNeuter (carrier unlock): https://theapplewiki.com/wiki/BootNeuter
+Сначала об iPhone 2G. Версия базбанда для него не имеет значения, поскольку его последний базбанд поддерживает BootNeuter (разблокировка от оператора): https://theapplewiki.com/wiki/BootNeuter
 
-Baseband versions only matter for the iPhone 3G, 3GS, and 4 GSM (iPhone3,1). This is because of how ultrasn0w (another carrier unlock) only works on certain baseband versions before it got patched. ultrasn0w wiki page: https://theapplewiki.com/wiki/Ultrasn0w
+Версии базбанда важны только для iPhone 3G, 3GS и 4 GSM (iPhone3,1). Это связано с тем, что ultrasn0w (ещё одна разблокировка от оператора) до того, как его «залатали», работает только на определённых версиях базбанда. Вики-страница ultrasn0w: https://theapplewiki.com/wiki/Ultrasn0w
 
-To gain ultrasn0w compatibility, only the iPhone 3G and 3GS can downgrade its baseband firmware to a specific version (05.13.04), with redsn0w being the only known utility to be able to do so. These 2 devices can also flash "iPad baseband" (06.15.00) but at the cost of GPS functionality, so baseband downgrade is more favored.
+Чтобы получить совместимость с ultrasn0w, только iPhone 3G и 3GS могут понизить версию прошивки базбанда до определённой (05.13.04), причём redsn0w — единственная известная утилита, способная это сделать. Эти 2 устройства также могут прошить «базбанд iPad» (06.15.00), но ценой потери функциональности GPS, поэтому даунгрейд базбанда предпочтительнее.
 
-Now the iPhone 4 only has one baseband firmware compatible with ultrasn0w (01.59.00). But unlike the 3G and 3GS, iPhone 4 and newer devices' baseband firmware cannot be downgraded to unsigned versions.
+Что касается iPhone 4, у него есть только одна прошивка базбанда, совместимая с ultrasn0w (01.59.00). Но, в отличие от 3G и 3GS, прошивку базбанда iPhone 4 и более новых устройств нельзя понизить до неподписываемых версий.
 
-For iPhone 4S and newer, because there are no carrier unlocks like ultrasn0w, there is no need for a specific version, so baseband version does NOT matter at all for these devices. Only the latest baseband should be used for these devices especially since 9.3.6/10.3.4 have a GPS rollover fix, which is what Legacy iOS Kit flashes.
+Для iPhone 4S и новее, поскольку разблокировок от оператора вроде ultrasn0w не существует, конкретная версия не нужна, поэтому версия базбанда для этих устройств НЕ имеет никакого значения. На этих устройствах следует использовать только последний базбанд, тем более что в 9.3.6/10.3.4 есть исправление GPS rollover — именно его прошивает iOKit-Legacy.

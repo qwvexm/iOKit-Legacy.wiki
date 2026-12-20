@@ -1,26 +1,26 @@
-- You can use another iOS device that is jailbroken to put your target device in pwned DFU mode.
-- This can be very useful if you do not have a Mac but have a spare iOS device on hand.
-- This method can be used for 3GS, touch 3, A4, A6(X), and 64-bit (A7-A11) target devices.
+- Вы можете использовать другое iOS-устройство с джейлбрейком, чтобы перевести ваше целевое устройство в режим pwned DFU.
+- Это может быть очень полезно, если у вас нет Mac, но есть под рукой запасное iOS-устройство.
+- Этот метод можно использовать для целевых устройств 3GS, touch 3, A4, A6(X) и 64-битных (A7–A11).
 
-![20240505_2200367](https://github.com/LukeZGD/Legacy-iOS-Kit/assets/26163116/dfe7c8cf-197f-4edc-b0a4-7113c1d49160)
+![20240505_2200367](https://github.com/qwvexm/iOKit-Legacy/assets/26163116/dfe7c8cf-197f-4edc-b0a4-7113c1d49160)
 
-- In the picture, the iPhone 7 on the right is the **host device** where iPwnder Lite is installed and USB lightning to camera adapter is plugged in. It is jailbroken with Dopamine.
-- The iPhone 5S on the left is the **target device** I will be pwning with checkm8, plugged into the iPhone 7 via the USB adapter with a lightning to USB-A cable. I have also placed it in **DFU mode**.
+- На фото iPhone 7 справа — это **хост-устройство (host device)**, на котором установлен iPwnder Lite и подключён адаптер USB Lightning для камеры. На нём выполнен джейлбрейк с помощью Dopamine.
+- iPhone 5S слева — это **целевое устройство (target device)**, которое я буду pwn с помощью checkm8; оно подключено к iPhone 7 через USB-адаптер кабелем lightning–USB-A. Я также перевёл его в **режим DFU**.
 
 ---
 
-1. On your host device, install iPwnder Lite, and follow the setup in the picture above
-    - Get iPwnder Lite from my repo: https://lukezgd.github.io/repo
-    - For pwning 64-bit (A7-A11) target devices, get gaster instead
-1. Install and open NewTerm or MTerminal on the host device
-1. Run this command: `ipwnder`
-    - For pwning 64-bit (A7-A11) target devices, run this command: `gaster pwn`
-1. If successful, this will put the target device in pwned DFU mode
-1. Once the target device is now in pwned DFU mode, plug it back to the PC/Mac and proceed with Legacy iOS Kit usage
+1. На вашем хост-устройстве установите iPwnder Lite и выполните настройку, как показано на фото выше
+    - Скачайте iPwnder Lite из моего репозитория: https://qwvexm.github.io/repo
+    - Для pwn 64-битных (A7–A11) целевых устройств вместо него скачайте gaster
+1. Установите и откройте NewTerm или MTerminal на хост-устройстве
+1. Выполните эту команду: `ipwnder`
+    - Для pwn 64-битных (A7–A11) целевых устройств выполните эту команду: `gaster pwn`
+1. В случае успеха целевое устройство перейдёт в режим pwned DFU
+1. Когда целевое устройство окажется в режиме pwned DFU, снова подключите его к ПК/Mac и продолжайте работу с iOKit-Legacy
 
-## Notes
+## Примечания
 
-- iPwnder Lite and gaster should work on all jailbreaks for iOS 9 and newer.
-- For iOS 15 and newer, the tools have been tested successfully on palera1n and Dopamine.
-- If your host device has a USB-C port (eg. newer iPads), use a USB-A to USB-C adapter instead of a USB-A to lightning adapter.
-- Do not use lightning to USB-C cables, they will not work. Only use lightning to USB A cables.
+- iPwnder Lite и gaster должны работать со всеми джейлбрейками для iOS 9 и новее.
+- Для iOS 15 и новее инструменты были успешно протестированы на palera1n и Dopamine.
+- Если на вашем хост-устройстве есть порт USB-C (например, на новых iPad), используйте адаптер USB-A — USB-C вместо адаптера USB-A — lightning.
+- Не используйте кабели lightning–USB-C, они не будут работать. Используйте только кабели lightning–USB-A.

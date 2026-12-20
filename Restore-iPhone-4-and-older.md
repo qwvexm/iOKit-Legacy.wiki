@@ -1,47 +1,47 @@
-- The procedure will be depending on your usage, operating system, and iOS device. Make sure that your setup is supported by the script. See the README for details.
-- **You do NOT need existing blobs to use this**.
-- This page for the restoring (and jailbreaking) the following devices **without existing blobs**:
-    - iPhone 3G/3GS/4/4S, iPad 1, iPod touch 2/3/4 - latest/lower iOS versions
-    - iPhone 2G, iPod touch 1st gen - iOS 3.1.3
-    - For restoring **with SHSH blobs**, go to: [Restore-32-bit-Device](Restore-32-bit-Device)
-- iPhone 2G, 3G, and 3GS also have the option to [hacktivate](Hacktivation) for the custom IPSW
-- The restore will ERASE ALL DATA on your iOS device. Backup your data before proceeding.
-- Make sure to have at least 10 GB of free space on your PC/Mac.
-- Do not rename the IPSW firmwares from their default names.
-- If you are on an iOS version that is not the latest, I recommend [saving onboard blobs first](Saving-onboard-SHSH-blobs-of-current-iOS-version) before continuing.
-- You NEED a working Home and Top/Power button to enter DFU mode when needed.
-    - If your button/s are broken, you can use a DFU IPSW to force the device to DFU mode. This will also clear all device data, so backup data and SHSH blobs before proceeding.
-    - To proceed using a DFU IPSW, run the script and go to: Restore/Downgrade -> DFU IPSW
+- Порядок действий зависит от того, что вы собираетесь делать, от вашей операционной системы и iOS-устройства. Убедитесь, что ваша конфигурация поддерживается скриптом. Подробности см. в README.
+- **Существующие блобы вам НЕ нужны для использования этого**.
+- Эта страница посвящена восстановлению (и джейлбрейку) следующих устройств **без существующих блобов**:
+    - iPhone 3G/3GS/4/4S, iPad 1, iPod touch 2/3/4 — последние/более ранние версии iOS
+    - iPhone 2G, iPod touch 1-го поколения — iOS 3.1.3
+    - О восстановлении **с SHSH-блобами** читайте здесь: [Restore-32-bit-Device](Restore-32-bit-Device)
+- Для iPhone 2G, 3G и 3GS также есть опция [хактивации](Hacktivation) для кастомного IPSW
+- Восстановление СОТРЁТ ВСЕ ДАННЫЕ на вашем iOS-устройстве. Перед продолжением сделайте резервную копию данных.
+- Убедитесь, что на вашем ПК/Mac есть не менее 10 ГБ свободного места.
+- Не переименовывайте IPSW-прошивки — оставляйте их имена по умолчанию.
+- Если у вас установлена не последняя версия iOS, я рекомендую перед продолжением [сначала сохранить onboard-блобы](Saving-onboard-SHSH-blobs-of-current-iOS-version).
+- Вам НЕОБХОДИМЫ рабочие кнопки «Домой» и верхняя/питания, чтобы при необходимости входить в режим DFU.
+    - Если ваши кнопки сломаны, вы можете использовать DFU IPSW, чтобы принудительно перевести устройство в режим DFU. Это также сотрёт все данные устройства, поэтому перед продолжением сделайте резервную копию данных и SHSH-блобов.
+    - Чтобы продолжить с использованием DFU IPSW, запустите скрипт и перейдите в: Restore/Downgrade -> DFU IPSW
 
 ---
 
-Please select your operating system and iOS device.
+Пожалуйста, выберите вашу операционную систему и iOS-устройство.
 
 <details>
-<summary>iPhone 4 GSM and CDMA, iPad 1, iPod touch 3 - restore (and jailbreak) with powdersn0w</summary>
+<summary>iPhone 4 GSM и CDMA, iPad 1, iPod touch 3 — восстановление (и джейлбрейк) с помощью powdersn0w</summary>
 
-- For iPhone 4, it must be a GSM or CDMA model (iPhone3,1 or 3,3) to use powdersn0w on Legacy iOS Kit. iPhone3,2 is not supported.
-1. Connect your iOS device to your PC/Mac.
-1. Start the script by running `restore.sh`
-1. When the main menu shows up, select Restore/Downgrade -> powdersn0w.
-1. Select Base IPSW.
-    - For the iPhone 4, download and select iOS 7.1.2 IPSW.
-    - For the iPad 1 and touch 3, download and select iOS 5.1.1 IPSW.
-1. Select Target IPSW. This will be the IPSW for the iOS version that you want to restore/downgrade to.
-1. When prompted, [select your options](Restore-Downgrade) and follow the given instructions to put the device to kDFU/pwnDFU mode.
-1. After the restore process, your device will be successfully downgraded/restored to your selected target version.
-- If you are stuck at the boot logo after downgrading, see the "Clearing NVRAM" section of the ["Troubleshooting" wiki page](https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Troubleshooting#clearing-nvram) for more details.
+- Для использования powdersn0w в iOKit-Legacy iPhone 4 должен быть моделью GSM или CDMA (iPhone3,1 или 3,3). iPhone3,2 не поддерживается.
+1. Подключите ваше iOS-устройство к ПК/Mac.
+1. Запустите скрипт, выполнив `restore.sh`
+1. Когда появится главное меню, выберите Restore/Downgrade -> powdersn0w.
+1. Выберите Base IPSW.
+    - Для iPhone 4 скачайте и выберите IPSW iOS 7.1.2.
+    - Для iPad 1 и touch 3 скачайте и выберите IPSW iOS 5.1.1.
+1. Выберите Target IPSW. Это будет IPSW версии iOS, на которую вы хотите восстановиться/понизить версию.
+1. Когда появится запрос, [выберите свои опции](Restore-Downgrade) и следуйте инструкциям, чтобы перевести устройство в режим kDFU/pwnDFU.
+1. После завершения процесса восстановления ваше устройство будет успешно понижено/восстановлено до выбранной целевой версии.
+- Если после даунгрейда вы застряли на логотипе загрузки, подробности см. в разделе «Очистка NVRAM» (Clearing NVRAM) на [вики-странице «Troubleshooting»](https://github.com/qwvexm/iOKit-Legacy/wiki/Troubleshooting#очистка-nvram).
 
 </details>
 
 <details>
-<summary>All other devices - restore (and jailbreak) to latest/lower iOS version</summary>
+<summary>Все остальные устройства — восстановление (и джейлбрейк) до последней/более ранней версии iOS</summary>
 
-- Note: The iOS versions you can restore to are limited depending on your device.
-1. Plug in your device and place your device in DFU mode.
-1. Start the script by running `restore.sh`
-1. When the main menu shows up, select Restore/Downgrade -> Your preferred iOS version.
-1. When prompted, [select your options](Restore-Downgrade) and follow the given instructions to put the device to pwnDFU mode.
-1. After the restore process, your device will be successfully restored to your target iOS version.
+- Примечание: версии iOS, на которые можно восстановиться, ограничены в зависимости от вашего устройства.
+1. Подключите устройство и переведите его в режим DFU.
+1. Запустите скрипт, выполнив `restore.sh`
+1. Когда появится главное меню, выберите Restore/Downgrade -> Нужная вам версия iOS.
+1. Когда появится запрос, [выберите свои опции](Restore-Downgrade) и следуйте инструкциям, чтобы перевести устройство в режим pwnDFU.
+1. После завершения процесса восстановления ваше устройство будет успешно восстановлено до целевой версии iOS.
 
 </details>

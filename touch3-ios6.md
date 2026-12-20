@@ -1,24 +1,24 @@
-Legacy iOS Kit can be used to restore iPod touch 3rd gen and iPad 1 devices to iOS 6 (and also iOS 7 for iPad 1), iOS versions that these devices did not support.
+iOKit-Legacy можно использовать для восстановления iPod touch 3-го поколения и iPad 1 на iOS 6 (а для iPad 1 — также на iOS 7), то есть на версии iOS, которые эти устройства не поддерживали.
 
-**This makes use of SundanceInH2A by NyanSatan: https://github.com/NyanSatan/SundanceInH2A**
+**Для этого используется SundanceInH2A от NyanSatan: https://github.com/NyanSatan/SundanceInH2A**
 
-**iPad 1 iOS 7 is thanks to ipad-1-ios-7 by amy-and-nicole and pwnerblu: https://github.com/amy-and-nicole/ipad-1-ios-7**
+**iOS 7 на iPad 1 стала возможной благодаря ipad-1-ios-7 от amy-and-nicole и pwnerblu: https://github.com/amy-and-nicole/ipad-1-ios-7**
 
-Restoring back to iOS 5.1.1 or any iOS without powdersn0w requires performing the Clear NVRAM procedure in order for the device to boot. This can be done through: **Useful Utilities -> Clear NVRAM**
+Для восстановления обратно на iOS 5.1.1 или любую iOS без powdersn0w необходимо выполнить процедуру Clear NVRAM, чтобы устройство загрузилось. Это можно сделать через: **Useful Utilities -> Clear NVRAM**
 
-Note: There may be an issue with booting the upgraded install on some devices, although it should be resolved in the recent updates. See [issue #11](https://github.com/NyanSatan/SundanceInH2A/issues/11) in SundanceInH2A.
+Примечание: на некоторых устройствах может возникать проблема с загрузкой обновлённой установки, хотя в последних обновлениях она должна быть решена. См. [issue #11](https://github.com/NyanSatan/SundanceInH2A/issues/11) в SundanceInH2A.
 
-## Usage
+## Использование
 
-1. Connect your device to your PC/Mac.
-1. Start the script by running `restore.sh`
-1. Select Restore/Downgrade -> iOS 6 or 7
-1. Download/select the target IPSW for:
-    - iPod touch 3rd gen: iPhone2,1 - iOS 6
-    - iPad 1: iPad2,1 - iOS 6 or 7
-1. Download/select the base IPSW for:
-    - iPod touch 3rd gen: iPod3,1 - iOS 5.1.1
-    - iPad 1: iPad1,1 - iOS 5.1.1
-1. Start the restore.
-1. Enter pwned DFU mode when prompted.
-1. When the restore is done, the device should boot to your selected target version.
+1. Подключите ваше устройство к ПК/Mac.
+1. Запустите скрипт, выполнив `restore.sh`
+1. Выберите Restore/Downgrade -> iOS 6 или 7
+1. Скачайте/выберите целевой IPSW для:
+    - iPod touch 3-го поколения: iPhone2,1 — iOS 6
+    - iPad 1: iPad2,1 — iOS 6 или 7
+1. Скачайте/выберите базовый IPSW для:
+    - iPod touch 3-го поколения: iPod3,1 — iOS 5.1.1
+    - iPad 1: iPad1,1 — iOS 5.1.1
+1. Начните восстановление.
+1. Когда появится запрос, войдите в режим pwned DFU.
+1. Когда восстановление завершится, устройство должно загрузиться на выбранную вами целевую версию.

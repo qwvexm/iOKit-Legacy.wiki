@@ -1,19 +1,19 @@
-Legacy iOS Kit can also be used to save onboard SHSH blobs of 32-bit and 64-bit iOS devices.
+iOKit-Legacy также можно использовать для сохранения onboard SHSH-блобов 32-битных и 64-битных iOS-устройств.
 
-## Notes
+## Примечания
 
-- Supported iOS devices: All 32-bit devices, all checkm8 devices (A7/A8/A9/A10/A11), all jailbroken 64-bit devices
-- Dumping blobs is supported for all iOS versions 3.0 and newer.
-- For 64-bit devices that support it, better go to [SSH Ramdisk](SSH-Ramdisk) instead.
-- The steps below might require the device to be in Normal mode, jailbroken, and with OpenSSH installed.
-    - For iOS 16+ devices, you will also need the following for Cryptex: `libkrw0` 1.1.2, `libkrw0-tfp0` 1.1.2, `libx8a4-1`, `x8A4`
-    - You may install these from my repo: https://lukezgd.github.io/x8a4
-    - You may also install debs from here: https://github.com/Cryptiiiic/x8A4/releases
+- Поддерживаемые iOS-устройства: все 32-битные устройства, все устройства с checkm8 (A7/A8/A9/A10/A11), все 64-битные устройства с джейлбрейком
+- Выгрузка блобов поддерживается для всех версий iOS 3.0 и новее.
+- Для 64-битных устройств, которые это поддерживают, лучше вместо этого перейти в [SSH Ramdisk](SSH-Ramdisk).
+- Для описанных ниже шагов устройство может потребоваться в обычном режиме (Normal mode), с джейлбрейком и установленным OpenSSH.
+    - Для устройств с iOS 16+ для Cryptex вам также понадобятся: `libkrw0` 1.1.2, `libkrw0-tfp0` 1.1.2, `libx8a4-1`, `x8A4`
+    - Вы можете установить их из моего репозитория: https://qwvexm.github.io/x8a4
+    - Вы также можете установить deb-пакеты отсюда: https://github.com/Cryptiiiic/x8A4/releases
 
-## Usage
+## Использование
 
-1. Start the script and select Save SHSH Blobs -> Onboard Blobs
-1. (32-bit devices only) Enter the build ID of your current iOS version (for example, 8.4.1 is `12H321`)
-1. Follow the given instructions. If the process is successful, valid SHSH blobs of your current iOS version will be saved.
+1. Запустите скрипт и выберите Save SHSH Blobs -> Onboard Blobs
+1. (только 32-битные устройства) Введите build ID вашей текущей версии iOS (например, для 8.4.1 это `12H321`)
+1. Следуйте инструкциям. Если процесс завершится успешно, действительные SHSH-блобы вашей текущей версии iOS будут сохранены.
 
-- If blob dumping fails for some reason, try using another USB port/cable/hub.
+- Если выгрузка блобов по какой-то причине не удаётся, попробуйте использовать другой USB-порт/кабель/хаб.

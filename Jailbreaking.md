@@ -1,128 +1,128 @@
-**Jailbreaking** refers to the process of removing restrictions of your iOS device, gaining access to many features that are only available when your device is considered "jailbroken," including [Cydia](https://www.theapplewiki.com/wiki/Cydia.app) and jailbreak tweaks.
+**Джейлбрейк (Jailbreaking)** — это процесс снятия ограничений с вашего iOS-устройства, дающий доступ ко многим функциям, доступным только тогда, когда устройство считается «взломанным» (jailbroken), включая [Cydia](https://www.theapplewiki.com/wiki/Cydia.app) и твики для джейлбрейка.
 
-For more details about jailbreaking and its types, go to [the Apple Wiki page](https://theapplewiki.com/wiki/Jailbreak).
+Подробнее о джейлбрейке и его типах читайте на [странице The Apple Wiki](https://theapplewiki.com/wiki/Jailbreak).
 
-Legacy iOS Kit can jailbreak all 32-bit iOS devices on versions 3.1 to 9.3.4 (3.0 to 6.1.6 for the 3GS) with some exceptions. For more details on supported versions, select the method below.
+iOKit-Legacy может сделать джейлбрейк всех 32-битных iOS-устройств на версиях с 3.1 по 9.3.4 (с 3.0 по 6.1.6 для 3GS) с некоторыми исключениями. Подробнее о поддерживаемых версиях — выберите метод ниже.
 
-**If you are just looking to jailbreak in order to downgrade, proceed to the [Sideload Method](Jailbreaking#Sideload-Method) section.**
+**Если вы хотите сделать джейлбрейк только для того, чтобы выполнить даунгрейд, перейдите к разделу [Sideload Method](Jailbreaking#Sideload-Method).**
 
-There are three methods of jailbreaking the device with Legacy iOS Kit considered:
+Рассматриваются три метода джейлбрейка устройства с помощью iOKit-Legacy:
 
 ## Ramdisk Method
 
-This is the method that redsn0w uses when jailbreaking devices. This does not clear data from the device, but backing up is still recommended.
+Этот метод используется в redsn0w при джейлбрейке устройств. Он не стирает данные с устройства, но резервное копирование всё равно рекомендуется.
 
-For A5 devices, this method requires the usage of checkm8-a5, which needs an Arduino+USB Host Shield or Raspberry Pi Pico. It is recommended to go for other methods instead as much as possible.
+Для устройств A5 этот метод требует использования checkm8-a5, для которого нужны Arduino+USB Host Shield или Raspberry Pi Pico. По возможности рекомендуется вместо этого выбирать другие методы.
 
-In Legacy iOS Kit, this can be done using the ["Jailbreak Device" option](Jailbreaking-with-Legacy-iOS-Kit) in the main menu. This method is for 32-bit devices only.
+В iOKit-Legacy это можно сделать с помощью [опции «Jailbreak Device»](Jailbreaking-with-iOKit-Legacy) в главном меню. Этот метод предназначен только для 32-битных устройств.
 
 ## Custom IPSW Method
 
-This is the method that sn0wbreeze uses when jailbreaking devices. This wipes all of the data from the device to flash the IPSW.
+Этот метод используется в sn0wbreeze при джейлбрейке устройств. Он стирает все данные с устройства, чтобы прошить IPSW.
 
-In Legacy iOS Kit, this can be done using the ["Restore/Downgrade" option](Restore-Downgrade) in the main menu, and enabling the Jailbreak Option. This method is for 32-bit devices only.
+В iOKit-Legacy это можно сделать с помощью [опции «Restore/Downgrade»](Restore-Downgrade) в главном меню, включив Jailbreak Option. Этот метод предназначен только для 32-битных устройств.
 
 ## Sideload Method
 
-This method involves sideloading the jailbreak app into the device with an Apple ID, and using that app to jailbreak the device.
+Этот метод заключается в сайдлоаде приложения для джейлбрейка на устройство с помощью Apple ID и использовании этого приложения для джейлбрейка устройства.
 
-In Legacy iOS Kit, sideloading can be done on iOS 6 and newer devices using the ["Sideload IPA" option](Sideloading-on-Linux) in the main menu, or using tools like PlumeImpactor. This method is for both 32-bit and 64-bit devices.
+В iOKit-Legacy сайдлоад можно выполнить на устройствах с iOS 6 и новее с помощью [опции «Sideload IPA»](Sideloading-on-Linux) в главном меню или с помощью таких инструментов, как PlumeImpactor. Этот метод подходит как для 32-битных, так и для 64-битных устройств.
 
-- Download the jailbreak tool IPA from the table below, then sideload it to your device using [iloader](https://iloader.app/), [PlumeImpactor](https://github.com/claration/impactor), or Legacy iOS Kit itself (which uses plumesign from PlumeImpactor).
-- [Fixing issues with using Sideloadly on iOS 8, and other tips for sideloading/installing IPA files](https://www.reddit.com/r/LegacyJailbreak/comments/1bfw5ej/tutorial_fixing_issues_with_using_sideloadly_on/)
-- If any of the websites go offline and you cannot obtain the IPA, check out [LegacyJailbreak Archives](https://mega.nz/folder/k4FAXCIB#Fk7pxs6ikYzL3YBvAGX5ig)
-- You may also use [jailbreaks.app Legacy](https://jailbreaks.app/legacy.html), but this will only work if jailbreaks.app is signed.
+- Скачайте IPA инструмента для джейлбрейка из таблицы ниже, затем сделайте его сайдлоад на ваше устройство с помощью [iloader](https://iloader.app/), [PlumeImpactor](https://github.com/claration/impactor) или самого iOKit-Legacy (который использует plumesign из PlumeImpactor).
+- [Исправление проблем при использовании Sideloadly на iOS 8 и другие советы по сайдлоаду/установке IPA-файлов](https://www.reddit.com/r/LegacyJailbreak/comments/1bfw5ej/tutorial_fixing_issues_with_using_sideloadly_on/)
+- Если какие-либо из сайтов перестанут работать и вы не сможете получить IPA, загляните в [LegacyJailbreak Archives](https://mega.nz/folder/k4FAXCIB#Fk7pxs6ikYzL3YBvAGX5ig)
+- Вы также можете использовать [jailbreaks.app Legacy](https://jailbreaks.app/legacy.html), но это будет работать только если jailbreaks.app подписан.
 
 <table>
     <thead>
         <tr>
-            <th>Device</th>
-            <th>Current Version</th>
-            <th>Jailbreaks</th>
+            <th>Устройство</th>
+            <th>Текущая версия</th>
+            <th>Джейлбрейки</th>
         </tr>
     </thead>
     <tbody>
-        <tr><td rowspan=4>32-bit devices</td></tr>
+        <tr><td rowspan=4>32-битные устройства</td></tr>
         <tr>
-            <td>iOS 6.0 to 6.1.6</td>
-            <td><a href="https://github.com/LukeZGD/aquila-app">aquila-app</a></td>
+            <td>iOS 6.0 – 6.1.6</td>
+            <td><a href="https://github.com/qwvexm/aquila-app">aquila-app</a></td>
         </tr>
         <tr>
-            <td>iOS 7.0 to 9.3.6</td>
-            <td><a href="https://github.com/LukeZGD/EverPwnage">EverPwnage</a></td>
+            <td>iOS 7.0 – 9.3.6</td>
+            <td><a href="https://github.com/qwvexm/EverPwnage">EverPwnage</a></td>
         </tr>
         <tr>
-            <td>iOS 10.0 to 10.3.4</td>
+            <td>iOS 10.0 – 10.3.4</td>
             <td><a href="https://github.com/staturnzz/socket">socket</a></td>
         </tr>
     </tbody>
 </table>
 
-## Other Methods
+## Другие методы
 
 <table>
     <thead>
         <tr>
-            <th>Device</th>
-            <th>Current Version</th>
-            <th>Jailbreaks</th>
+            <th>Устройство</th>
+            <th>Текущая версия</th>
+            <th>Джейлбрейки</th>
         </tr>
     </thead>
     <tbody>
         <tr>
-            <td rowspan=4>32-bit devices</td>
+            <td rowspan=4>32-битные устройства</td>
         </tr>
         <tr>
-            <td>iOS 4.3 to 7.1.2</td>
+            <td>iOS 4.3 – 7.1.2</td>
             <td><a href="https://ios.cfw.guide/installing-aquila">Aquila</a>[2]</td>
         </tr>
         <tr>
-            <td>iOS 7.1 to 7.1.2</td>
+            <td>iOS 7.1 – 7.1.2</td>
             <td><a href="https://ios.cfw.guide/using-lyncis/">Lyncis</a>[1]</td>
         </tr>
         <tr>
-            <td>iOS 8.0 to 9.3.6</td>
+            <td>iOS 8.0 – 9.3.6</td>
             <td><a href="https://ios.cfw.guide/using-carbon">Carbon</a>[1]</td>
         </tr>
         <tr>
-            <td rowspan=12>64-bit devices (arm64)</td>
+            <td rowspan=12>64-битные устройства (arm64)</td>
         </tr>
         <tr>
-            <td>iOS 8.0 to 8.4.1</td>
+            <td>iOS 8.0 – 8.4.1</td>
             <td><a href="https://ios.cfw.guide/installing-wtfis">wtfis</a></td>
         </tr>
         <tr>
-            <td rowspan=2>iOS 9.0 to 9.1</td>
+            <td rowspan=2>iOS 9.0 – 9.1</td>
         </tr>
         <tr><td><a href="https://ios.cfw.guide/installing-pangu9/">Pangu9</a>[3]</td></tr>
         <tr>
-            <td>iOS 9.2 to 9.3.5</td>
+            <td>iOS 9.2 – 9.3.5</td>
             <td><a href="https://ios.cfw.guide/installing-kok3shi9">kok3shi9</a></td>
         </tr>
         <tr>
-            <td>iOS 10.0 to 10.3.3</td>
-            <td><a href="https://lukezgd.github.io/tns/">TNS</a>[1]</td>
+            <td>iOS 10.0 – 10.3.3</td>
+            <td><a href="https://qwvexm.github.io/tns/">TNS</a>[1]</td>
         </tr>
         <tr>
-            <td>iOS 11.0 to 11.4.1</td>
+            <td>iOS 11.0 – 11.4.1</td>
             <td><a href="https://ios.cfw.guide/installing-electra/">Electra</a></td>
         </tr>
         <tr>
-            <td>iOS 12.0 to 13.7</td>
+            <td>iOS 12.0 – 13.7</td>
             <td><a href="https://ios.cfw.guide/installing-amethyst/">Amethyst</a></td>
         </tr>
         <tr>
-            <td>iOS 14.0 to 14.8.1</td>
+            <td>iOS 14.0 – 14.8.1</td>
             <td><a href="https://ios.cfw.guide/installing-taurine/">Taurine</a></td>
         </tr>
         <tr>
-            <td>iOS 15.0 to 18.7.1</td>
+            <td>iOS 15.0 – 18.7.1</td>
             <td><a href="https://ios.cfw.guide/installing-dopamine/">Dopamine</a></td>
         </tr>
     </tbody>
 </table>
 
-- [1] Sideloading is not needed for this jailbreak. Just open the website on your iOS device using Safari.
-- [2] Sideloading is not used for this jailbreak. You need to connect your iOS device and run the jailbreak on your PC/Mac.
-- [3] Works on older macOS only (10.14 Mojave and older)
+- [1] Для этого джейлбрейка сайдлоад не нужен. Просто откройте сайт на вашем iOS-устройстве в Safari.
+- [2] Для этого джейлбрейка сайдлоад не используется. Нужно подключить ваше iOS-устройство и запустить джейлбрейк на ПК/Mac.
+- [3] Работает только на старых версиях macOS (10.14 Mojave и старше)
   

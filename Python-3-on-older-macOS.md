@@ -1,34 +1,34 @@
-Python 3 is required to run **TrollRestore** and **SundanceInH2A**.
+Python 3 необходим для запуска **TrollRestore** и **SundanceInH2A**.
 
-- **macOS 11 Big Sur and older:** Python 3 is generally not included with macOS and must be installed separately.
-- **macOS 12 Monterey and newer:** Installing **Xcode Command Line Tools** also installs Python 3. You can still follow the steps below if you prefer to install a newer version (e.g., Python 3.15).
+- **macOS 11 Big Sur и старше:** Python 3, как правило, не входит в состав macOS и должен устанавливаться отдельно.
+- **macOS 12 Monterey и новее:** установка **Xcode Command Line Tools** также устанавливает Python 3. Вы всё равно можете выполнить шаги ниже, если предпочитаете установить более новую версию (например, Python 3.15).
 
-### 1. Check if Python 3 is installed
+### 1. Проверьте, установлен ли Python 3
 
-Open **Terminal** and run:
+Откройте **Терминал** и выполните:
 
 ```sh
 python3 --version
 ```
 
-- If the output shows a version number (e.g., `Python 3.11.9`), Python 3 is already installed.
-  - If you installed Python from the official Python website, you should still complete the certificate installation step below.
-- If you see `python3: command not found`, Python 3 is not installed or is not available in your PATH.
+- Если в выводе показан номер версии (например, `Python 3.11.9`), Python 3 уже установлен.
+  - Если вы устанавливали Python с официального сайта Python, вам всё равно следует выполнить шаг установки сертификатов ниже.
+- Если вы видите `python3: command not found`, Python 3 не установлен или недоступен в вашем PATH.
 
-### 2. Download and install Python 3
+### 2. Скачайте и установите Python 3
 
-Download Python 3 from the [official Python website](https://www.python.org).
+Скачайте Python 3 с [официального сайта Python](https://www.python.org).
 
-**Recommended versions based on your macOS version:**
+**Рекомендуемые версии в зависимости от вашей версии macOS:**
 
-- **macOS 10.11 El Capitan - 10.12 Sierra:** [Python 3.11.9](https://www.python.org/ftp/python/3.11.9/python-3.11.9-macos11.pkg)
-- **macOS 10.13 High Sierra - 10.14 Mojave:** [Python 3.13.17](https://www.python.org/ftp/python/3.13.17/python-3.13.17-macos11.pkg)
-- **macOS 10.15 Catalina and newer:** Install the latest available Python 3 release.
+- **macOS 10.11 El Capitan – 10.12 Sierra:** [Python 3.11.9](https://www.python.org/ftp/python/3.11.9/python-3.11.9-macos11.pkg)
+- **macOS 10.13 High Sierra – 10.14 Mojave:** [Python 3.13.17](https://www.python.org/ftp/python/3.13.17/python-3.13.17-macos11.pkg)
+- **macOS 10.15 Catalina и новее:** установите последнюю доступную версию Python 3.
 
-### 3. Install Python certificates
+### 3. Установите сертификаты Python
 
-After installing Python, open **Finder**, go to **Applications**, and open the **Python 3.x** folder corresponding to the version you installed.
+После установки Python откройте **Finder**, перейдите в **Программы (Applications)** и откройте папку **Python 3.x**, соответствующую установленной вами версии.
 
-Double-click **Install Certificates.command** to install the required certificates.
+Дважды щёлкните **Install Certificates.command**, чтобы установить необходимые сертификаты.
 
-**This step is required. Do not skip it.**
+**Этот шаг обязателен. Не пропускайте его.**

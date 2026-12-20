@@ -1,29 +1,29 @@
-Legacy iOS Kit supports tethered downgrades and restores on A12/A13 devices compatible with [usbliter8](usbliter8). The `a12a13` module is heavily based on [surrealra1n](https://github.com/pwnerblu/surrealra1n). Credits to pwnerblu and all surrealra1n contributors for their work.
+iOKit-Legacy поддерживает tethered-даунгрейды и восстановления на устройствах A12/A13, совместимых с [usbliter8](usbliter8). Модуль `a12a13` в значительной степени основан на [surrealra1n](https://github.com/pwnerblu/surrealra1n). Благодарность pwnerblu и всем участникам surrealra1n за их работу.
 
-## Supported Devices
+## Поддерживаемые устройства
 
-- iPhone XS, XR, 11, and SE 2020, including Pro and Max variants
+- iPhone XS, XR, 11 и SE 2020, включая варианты Pro и Max
 - iPad mini 5
 - iPad Air 3
 
-## Supported Versions
+## Поддерживаемые версии
 
-- **A12:** iOS 14.0 beta 4 through iOS 16.6.1
-- **A13:** iOS 13.4 through iOS 16.6.1
+- **A12:** от iOS 14.0 beta 4 до iOS 16.6.1
+- **A13:** от iOS 13.4 до iOS 16.6.1
 
-**Note:** Support for iOS 16.1 and newer has been added thanks to [libdmg-apfs](https://github.com/LukeZGD/libdmg-apfs) by [NSSpiral](https://github.com/NSSpiral/libdmg-apfs) (LukeZGD fork for fixes and build)
+**Примечание:** Поддержка iOS 16.1 и новее добавлена благодаря [libdmg-apfs](https://github.com/qwvexm/libdmg-apfs) от [NSSpiral](https://github.com/NSSpiral/libdmg-apfs) (форк qwvexm с исправлениями и сборкой)
 
-## Tethered Restore/Downgrade
+## Tethered-восстановление/даунгрейд
 
-This is a tethered restore/downgrade. You will need a PC/Mac and a usbliter8-compatible board to pwn the device and boot iOS after every reboot or power-off.
+Это tethered-восстановление/даунгрейд. Вам понадобятся ПК/Mac и плата, совместимая с usbliter8, чтобы эксплуатировать (pwn) устройство и загружать iOS после каждой перезагрузки или выключения питания.
 
-To boot the device, select **Just Boot** from the main menu, or run the following command, replacing `<ios build id>` with the target iOS build ID:
+Чтобы загрузить устройство, выберите в главном меню **Just Boot** или выполните следующую команду, заменив `<ios build id>` на идентификатор сборки целевой версии iOS:
 
 ```
 ./restore.sh --just-boot --build-id=<ios build id>
 ```
 
-For example, to boot iOS 16.0.3 (build `20A392`):
+Например, чтобы загрузить iOS 16.0.3 (сборка `20A392`):
 
 ```
 ./restore.sh --just-boot --build-id=20A392
@@ -31,44 +31,44 @@ For example, to boot iOS 16.0.3 (build `20A392`):
 
 ## TrollStore
 
-TrollStore is the recommended way to install the jailbreak apps on iOS 14-16. The installation method depends on the target iOS version:
+TrollStore — рекомендуемый способ установки приложений для джейлбрейка на iOS 14–16. Способ установки зависит от целевой версии iOS:
 
-- **iOS 14 and 15:** Install TrollStore using the [TrollHelperOTA method](https://ios.cfw.guide/installing-trollstore-trollhelperota/).
-- **iOS 16:** Use the **Install TrollStore** option in the Legacy iOS Kit main menu, which uses the TrollRestore method.
+- **iOS 14 и 15:** установите TrollStore с помощью [метода TrollHelperOTA](https://ios.cfw.guide/installing-trollstore-trollhelperota/).
+- **iOS 16:** используйте пункт **Install TrollStore** в главном меню iOKit-Legacy, который использует метод TrollRestore.
 
-**iOS 13 does not support TrollStore.** Instead, sideload the jailbreak app. See the Sideload Method in the [Jailbreaking](Jailbreaking) wiki page.
+**iOS 13 не поддерживает TrollStore.** Вместо этого сделайте сайдлоад приложения для джейлбрейка. См. Sideload Method на вики-странице [Jailbreaking](Jailbreaking).
 
-## Jailbreaking
+## Джейлбрейк
 
-Use the following tools to jailbreak your device, depending on the iOS version:
+Используйте следующие инструменты для джейлбрейка вашего устройства в зависимости от версии iOS:
 
-- **iOS 15 and 16:** [pwnerblu's Dopamine fork](https://github.com/pwnerblu/Dopamine/releases/). Regular Dopamine builds are known to crash on these tethered restores, so use this fork instead.
+- **iOS 15 и 16:** [форк Dopamine от pwnerblu](https://github.com/pwnerblu/Dopamine/releases/). Обычные сборки Dopamine, как известно, вылетают на таких tethered-восстановлениях, поэтому используйте этот форк.
 - **iOS 14:** [Taurine](https://taurine.app/)
-  - **Use [version 1.1.3](https://github.com/Odyssey-Team/Taurine/releases/download/1.1.3/Taurine-1.1.3.ipa) only.** It is the latest version known to work reliably with these tethered restores but only supports iOS 14.0-14.3.
-  - If you encounter an `ERR_JAILBREAK` error, force-close Taurine and try jailbreaking again.
-  - Do not use newer Taurine versions. Attempting to jailbreak again after an `ERR_JAILBREAK` error with a newer version can cause the process to hang at `waiting for amfidebilitate...`, leaving the jailbreak unusable.
+  - **Используйте только [версию 1.1.3](https://github.com/Odyssey-Team/Taurine/releases/download/1.1.3/Taurine-1.1.3.ipa).** Это последняя версия, о которой известно, что она стабильно работает с такими tethered-восстановлениями, но она поддерживает только iOS 14.0–14.3.
+  - Если вы столкнулись с ошибкой `ERR_JAILBREAK`, принудительно закройте Taurine и попробуйте сделать джейлбрейк снова.
+  - Не используйте более новые версии Taurine. Повторная попытка джейлбрейка после ошибки `ERR_JAILBREAK` в более новой версии может привести к зависанию процесса на `waiting for amfidebilitate...`, после чего джейлбрейк станет непригодным для использования.
 - **iOS 13:** [Amethyst](https://github.com/staturnzz/Amethyst)
 
-## Broken Device Features and Info
+## Неработающие функции устройства и информация
 
-The following limitations are based on information from surrealra1n and may vary depending on the iOS version and device.
+Следующие ограничения основаны на информации от surrealra1n и могут отличаться в зависимости от версии iOS и устройства.
 
 ### iOS 13
 
-- **SEP:** Partially incompatible.
-- **Passcode and Touch/Face ID:** Cannot be configured because of BPR enforcement.
-- **Home button:** The Haptic Home button will not work, and the AssistiveTouch Home button option will not appear.
-- **iPhone 11 models:** Should be largely functional, with the exceptions of Ultra Wideband (UWB), Face ID, and passcode functionality.
+- **SEP:** частично несовместим.
+- **Пароль и Touch/Face ID:** невозможно настроить из-за принудительного применения BPR.
+- **Кнопка «Домой»:** тактильная (Haptic) кнопка «Домой» работать не будет, а опция кнопки «Домой» в AssistiveTouch не появится.
+- **Модели iPhone 11:** должны быть в основном работоспособны, за исключением Ultra Wideband (UWB), Face ID и функций пароля.
 
-### iOS 14 and 15
+### iOS 14 и 15
 
-- **Passcode and Touch/Face ID:** Cannot be configured because of BPR enforcement.
-- **Sideloading:** Installing apps outside of TrollStore may not work.
-- **Other issues:** Additional features may be broken due to SEP incompatibility.
+- **Пароль и Touch/Face ID:** невозможно настроить из-за принудительного применения BPR.
+- **Сайдлоад:** установка приложений в обход TrollStore может не работать.
+- **Прочие проблемы:** дополнительные функции могут не работать из-за несовместимости SEP.
 
 ### iOS 16
 
-- **Passcode and Touch/Face ID:** Cannot be configured because of BPR enforcement.
-- **Haptic Home button:** Will not work.
-- **Activation:** The device should activate normally. Restoring to iOS 13.x or iOS 14 beta 4 is not necessary.
-- **Developer Mode:** Enabled automatically during the restore; manual activation is not required.
+- **Пароль и Touch/Face ID:** невозможно настроить из-за принудительного применения BPR.
+- **Тактильная кнопка «Домой»:** работать не будет.
+- **Активация:** устройство должно активироваться штатно. Восстановление на iOS 13.x или iOS 14 beta 4 не требуется.
+- **Режим разработчика:** включается автоматически во время восстановления; включать вручную не требуется.

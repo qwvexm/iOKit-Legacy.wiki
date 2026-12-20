@@ -1,24 +1,24 @@
-powdersn0w refers to custom firmware that utilizes an exploit for iOS 5 or iOS 7, allowing supported devices to restore and boot unsigned target iOS versions untethered. The term powdersn0w originated from the original tool of the same name created by kok3shidoll (also known as dora2ios).
+powdersn0w — это кастомная прошивка, использующая эксплойт для iOS 5 или iOS 7, позволяющая поддерживаемым устройствам восстанавливать и загружать неподписываемые целевые версии iOS в untethered-режиме. Термин powdersn0w происходит от одноимённого оригинального инструмента, созданного kok3shidoll (также известным как dora2ios).
 
-Supported target versions can range across nearly all iOS versions supported by a device, with a few exceptions.
+Поддерживаемые целевые версии охватывают почти все версии iOS, поддерживаемые устройством, за некоторыми исключениями.
 
-In Legacy iOS Kit, powdersn0w has been extended with features such as automatic creation of required files, easier setup and usage, and expanded platform, device, and version support.
+В iOKit-Legacy powdersn0w был расширен такими функциями, как автоматическое создание необходимых файлов, более простая настройка и использование, а также расширенная поддержка платформ, устройств и версий.
 
-To use the powdersn0w feature, iOS 7 SHSH blobs are generally required. The exceptions are the iPad 1, iPod touch 3, and iPhone 4, where no existing blobs are required because iOS 5.1.1 or iOS 7.1.2 is signed.
+Для использования функции powdersn0w, как правило, требуются SHSH-блобы iOS 7. Исключения — iPad 1, iPod touch 3 и iPhone 4, для которых существующие блобы не нужны, поскольку iOS 5.1.1 или iOS 7.1.2 по-прежнему подписывается.
 
-Restoring back to iOS 5.1.1, 7.1.2, or any below iOS 9 requires performing the Clear NVRAM procedure in order for the device to boot. This can be done through: **Useful Utilities -> Clear NVRAM**
+Для восстановления обратно на iOS 5.1.1, 7.1.2 или любую iOS ниже iOS 9 необходимо выполнить процедуру Clear NVRAM, чтобы устройство загрузилось. Это можно сделать через: **Useful Utilities -> Clear NVRAM**
 
-While it is theoretically possible to use the iOS 5 or iOS 7 restore exploit on all compatible devices, exploit ramdisks have not yet been implemented for all model and version combinations. See the powdersn0w support for the devices listed below.
+Хотя теоретически эксплойт восстановления iOS 5 или iOS 7 можно использовать на всех совместимых устройствах, эксплойт-рамдиски пока реализованы не для всех сочетаний моделей и версий. Поддержка powdersn0w для перечисленных ниже устройств приведена далее.
 
-## Requirements
+## Требования
 
-Current powdersn0w support using SHSH blobs (or latest signed versions) is listed below. See the addition of new powdersn0w (DRA) ramdisks in issue [#1023](https://github.com/LukeZGD/Legacy-iOS-Kit/issues/1023).
+Текущая поддержка powdersn0w с использованием SHSH-блобов (или последних подписываемых версий) указана ниже. Информацию о добавлении новых рамдисков powdersn0w (DRA) см. в issue [#1023](https://github.com/qwvexm/iOKit-Legacy/issues/1023).
 
-iPad 1 and iPod touch 3: iOS 5.1.1 signed
+iPad 1 и iPod touch 3: подписывается iOS 5.1.1
 
-iPad 2, iPhone 4S, iPod touch 4: iOS 6.1.x signed ([DRA v6](DRA-v6))
+iPad 2, iPhone 4S, iPod touch 4: подписывается iOS 6.1.x ([DRA v6](DRA-v6))
 
-Device | 7.0.x | 7.1.x
+Устройство | 7.0.x | 7.1.x
 -- | -- | --
 iPad 2 | ✓ | ✓
 iPad 2 Rev A | ✓ | ✓
@@ -31,23 +31,23 @@ iPhone 5 | ✓ | ✓
 iPhone 5C | ✓ | ✓
 iPod touch 5 | ✓ | ✓
 
-Supported target versions range from the earliest iOS version supported by the device up to:
+Поддерживаемые целевые версии — от самой ранней версии iOS, поддерживаемой устройством, до:
 
-- iOS 5.1 for iPad 1 and iPod touch 3
-- iOS 7.1.1 for iPhone 4
-- iOS 9.3.5 for other supported A5/A6(X) devices
+- iOS 5.1 для iPad 1 и iPod touch 3
+- iOS 7.1.1 для iPhone 4
+- iOS 9.3.5 для других поддерживаемых устройств A5/A6(X)
 
-## Notes
+## Примечания
 
-- See Notes section in the [Restore/Downgrade](Restore-Downgrade#Notes) page regarding version compatibility
-- See Notes for powdersn0w section in the [Troubleshooting](Troubleshooting#notes-for-iphone-4-powdersn0w) page for troubleshooting
-- If you are looking for iPod touch 3 and iPad 1 upgrades to iOS 6, go to the [touch3-ios6](touch3-ios6) page
-- iPhone 5: iOS 10 is not supported as a target version for powdersn0w.
-    - For an untethered iOS 10 jailbreak for the iPhone 5 using iOS 7.1.x blobs, you may use [p0insettia plus](https://github.com/LukeZGD/p0insettia-plus)
-- iPhone 4 GSM: Some devices will have issues booting iOS 4.0.x. This means that the device is too new for iOS 4.0.x. Try iOS 4.1/4.3 or newer instead
-- iPad 1: Devices on iOS 3 and 4 may encounter potential charging issues because of different gasgauge software handling. This is a stock iOS issue. See issues [#530](https://github.com/LukeZGD/Legacy-iOS-Kit/issues/530) and [#1001](https://github.com/LukeZGD/Legacy-iOS-Kit/issues/1001)
-- All issues mentioned in the above notes will not/cannot be fixed.
+- Информацию о совместимости версий см. в разделе Notes на странице [Restore/Downgrade](Restore-Downgrade#примечания)
+- Для устранения неполадок см. раздел Notes for powdersn0w на странице [Troubleshooting](Troubleshooting#примечания-для-iphone-4-powdersn0w)
+- Если вам нужно обновление iPod touch 3 и iPad 1 до iOS 6, перейдите на страницу [touch3-ios6](touch3-ios6)
+- iPhone 5: iOS 10 не поддерживается в качестве целевой версии для powdersn0w.
+    - Для untethered-джейлбрейка iOS 10 на iPhone 5 с использованием блобов iOS 7.1.x вы можете использовать [p0insettia plus](https://github.com/qwvexm/p0insettia-plus)
+- iPhone 4 GSM: на некоторых устройствах возникают проблемы с загрузкой iOS 4.0.x. Это означает, что устройство слишком новое для iOS 4.0.x. Попробуйте вместо этого iOS 4.1/4.3 или новее
+- iPad 1: на устройствах с iOS 3 и 4 могут возникать проблемы с зарядкой из-за различной обработки ПО gasgauge. Это проблема стоковой iOS. См. issues [#530](https://github.com/qwvexm/iOKit-Legacy/issues/530) и [#1001](https://github.com/qwvexm/iOKit-Legacy/issues/1001)
+- Все проблемы, упомянутые в примечаниях выше, не будут/не могут быть исправлены.
 
-## Usage
+## Использование
 
-For usage, go to [Restore-iPhone-4-and-older](Restore-iPhone-4-and-older) or [Restore 32-bit device](Restore-32-bit-device)
+Инструкции по использованию смотрите в [Restore-iPhone-4-and-older](Restore-iPhone-4-and-older) или [Restore 32-bit device](Restore-32-bit-device)

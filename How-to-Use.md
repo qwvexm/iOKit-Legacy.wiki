@@ -1,81 +1,81 @@
-- The procedure will be depending on your usage, operating system, and iOS device. Make sure that your setup is supported by the script. [See the README for details](https://github.com/LukeZGD/Legacy-iOS-Kit/blob/main/README.md#Legacy-iOS-Kit) before continuing.
-- **I (LukeZGD) will not be held responsible for any consequences or damages that may happen to your devices. Proceed at your own risk.**
+- Порядок действий зависит от того, что вы собираетесь делать, от вашей операционной системы и iOS-устройства. Убедитесь, что ваша конфигурация поддерживается скриптом. [Подробности см. в README](https://github.com/qwvexm/iOKit-Legacy/blob/main/README.md#iOKit-Legacy) перед тем, как продолжить.
+- **Я (qwvexm) не несу ответственности за любые последствия или ущерб, которые могут быть причинены вашим устройствам. Действуйте на свой страх и риск.**
 
 ---
 
-## Initial Setup
+## Первоначальная настройка
 
-Legacy iOS Kit needs initial setup before usage. Please select your operating system.
+Перед использованием iOKit-Legacy требуется первоначальная настройка. Пожалуйста, выберите свою операционную систему.
 
 <details>
 <summary>Linux/macOS</summary>
 
-- Note for older macOS: If you are having issues with "certificate" errors, install the "Signed iOS Bundle (iOS 5+)" certificate bundle from this website using Safari: http://tlsroot.litten.ca
+- Примечание для старых версий macOS: если у вас возникают ошибки, связанные с «сертификатом», установите комплект сертификатов «Signed iOS Bundle (iOS 5+)» с этого сайта через Safari: http://tlsroot.litten.ca
 
-1. [Download Legacy iOS Kit here](https://github.com/LukeZGD/Legacy-iOS-Kit/releases/tag/latest) and extract the zip archive.
-    - You may also clone the repo: `git clone --filter=blob:none https://github.com/LukeZGD/Legacy-iOS-Kit`
-    - For git clone, shallow clones (like `--depth 1`) are not supported. Do a blobless clone instead, as shown above.
-1. Open a Terminal window.
-1. (macOS only) Install Xcode Command Line Tools by running this command: `xcode-select --install`
-1. Start the script: Go to where the extracted files are located, drag `restore.sh` to the Terminal window, and press Enter/Return.
+1. [Скачайте iOKit-Legacy здесь](https://github.com/qwvexm/iOKit-Legacy/releases/tag/latest) и распакуйте zip-архив.
+    - Вы также можете клонировать репозиторий: `git clone --filter=blob:none https://github.com/qwvexm/iOKit-Legacy`
+    - Для git clone поверхностное клонирование (например, `--depth 1`) не поддерживается. Вместо этого сделайте «blobless»-клон, как показано выше.
+1. Откройте окно Терминала.
+1. (только macOS) Установите Xcode Command Line Tools, выполнив эту команду: `xcode-select --install`
+1. Запустите скрипт: перейдите туда, где находятся распакованные файлы, перетащите `restore.sh` в окно Терминала и нажмите Enter/Return.
 
 ![image](https://i.imgur.com/5jXgCih.gif)
 
-4. On its first run, it will download and install dependencies. This will take some time depending on your Internet connection. When it's done, proceed to the next section.
+4. При первом запуске скрипт скачает и установит зависимости. Это займёт некоторое время, в зависимости от скорости вашего интернет-соединения. Когда это завершится, переходите к следующему разделу.
 
 </details>
 
 <details>
 <summary>Windows</summary>
 
-- **There is no Windows version of Legacy iOS Kit. It will never be supported.**
-- **Windows users should use Legacy iOS Kit on Linux or macOS instead.**
-- You can easily create a Linux Mint live USB with [Rufus](https://rufus.ie/). Make sure to enable [Persistent Storage](https://www.linuxuprising.com/2019/08/rufus-creating-persistent-storage-live.html), or use another USB drive to store Legacy iOS Kit and its files.
-- Tutorial: https://legacyios.com/linuxusb/
-    - Make sure to set the Persistent partition size to enable Persistent Storage. You may set this to the maximum.
-    - For older systems, it is recommended to use a lightweight variant of Ubuntu like Linux Mint XFCE, Xubuntu, Lubuntu.
-    - If you are on old version of Windows, use older versions of Rufus like [3.22 for Windows 7](https://github.com/pbatard/rufus/releases/tag/v3.22).
-    - For older versions of Rufus (like 3.22). Use Ubuntu 22.04 (or [Mint 21](https://linuxmint.com/edition.php?id=313)) instead. Do not use latest Ubuntu/Mint since persistent storage will be broken.
-    - If you are on Linux/macOS and need to create a live USB for some reason, you can do it with Ventoy using this guide: https://gist.github.com/LukeZGD/cdc59c5675ffd1eed37775949ba47a66
+- **Версии iOKit-Legacy для Windows не существует. Она никогда не будет поддерживаться.**
+- **Пользователям Windows следует вместо этого использовать iOKit-Legacy на Linux или macOS.**
+- Вы можете легко создать live-USB с Linux Mint с помощью [Rufus](https://rufus.ie/). Обязательно включите [Persistent Storage](https://www.linuxuprising.com/2019/08/rufus-creating-persistent-storage-live.html) (постоянное хранилище) либо используйте другой USB-накопитель для хранения iOKit-Legacy и его файлов.
+- Руководство: https://legacyios.com/linuxusb/
+    - Обязательно задайте размер Persistent-раздела, чтобы включить Persistent Storage. Можно указать максимальный размер.
+    - Для старых систем рекомендуется использовать лёгкие варианты Ubuntu, такие как Linux Mint XFCE, Xubuntu, Lubuntu.
+    - Если у вас старая версия Windows, используйте старые версии Rufus, например [3.22 для Windows 7](https://github.com/pbatard/rufus/releases/tag/v3.22).
+    - Для старых версий Rufus (например, 3.22) используйте Ubuntu 22.04 (или [Mint 21](https://linuxmint.com/edition.php?id=313)). Не используйте последние версии Ubuntu/Mint, так как постоянное хранилище работать не будет.
+    - Если вы на Linux/macOS и по какой-то причине вам нужно создать live-USB, это можно сделать с помощью Ventoy по этому руководству: https://gist.github.com/qwvexm/cdc59c5675ffd1eed37775949ba47a66
 
 </details>
 
-## Usage
+## Использование
 
-Please select your usage.
+Пожалуйста, выберите, что вы хотите сделать.
 
-- [Restore/Downgrade a 32-bit device to iOS 8.4.1/6.1.3.](Restore-32-bit-device)
-- [Restore/Downgrade (and hacktivate) an iPhone 2G/3G/3GS/4/4S, iPod touch 1/2/3/4, iPad 1.](Restore-iPhone-4-and-older)
-- [Restore/Downgrade an A7 device to iOS 10.3.3.](Restore-A7-device-to-iOS-10.3.3)
-- [Restore/Downgrade a 32-bit device to an iOS version I have SHSH blobs for.](Restore-32-bit-device)
-- [Restore/Downgrade a 32-bit device to other iOS versions using iOS 7 blobs. (powdersn0w)](Restore-32-bit-device)
-- [Restore/Downgrade a 64-bit device to an iOS version I have SHSH blobs for. (futurerestore)](futurerestore)
-- [Jailbreak a 32-bit device on its current iOS version.](Jailbreaking-with-Legacy-iOS-Kit)
-- [Save onboard SHSH blobs of my current iOS version.](Saving-onboard-SHSH-blobs-of-current-iOS-version)
-- [Save SHSH blobs from Cydia servers. (32-bit devices only)](Save-SHSH-blobs-from-Cydia-servers)
-- [Sideload apps to iOS device on Linux](Sideloading-on-Linux)
-- [Activate iOS device](Activation)
-- [Hacktivate old iPhone (activate without valid SIM card)](Hacktivation)
-- [Boot an SSH Ramdisk (32-bit and 64-bit devices)](SSH-Ramdisk)
-- [Install IPA files to jailbroken iOS device](Install-IPA-AppSync)
-- [Install iOS 6 or 7 on iPod touch 3rd gen/iPad 1](touch3-ios6)
-- [Install iOS 7 on iPod touch 4th gen](touch4-ios7)
+- [Восстановить/понизить версию 32-битного устройства до iOS 8.4.1/6.1.3.](Restore-32-bit-device)
+- [Восстановить/понизить версию (и хактивировать) iPhone 2G/3G/3GS/4/4S, iPod touch 1/2/3/4, iPad 1.](Restore-iPhone-4-and-older)
+- [Восстановить/понизить версию устройства A7 до iOS 10.3.3.](Restore-A7-device-to-iOS-10.3.3)
+- [Восстановить/понизить версию 32-битного устройства до версии iOS, для которой у меня есть SHSH-блобы.](Restore-32-bit-device)
+- [Восстановить/понизить версию 32-битного устройства до других версий iOS с помощью блобов iOS 7. (powdersn0w)](Restore-32-bit-device)
+- [Восстановить/понизить версию 64-битного устройства до версии iOS, для которой у меня есть SHSH-блобы. (futurerestore)](futurerestore)
+- [Сделать джейлбрейк 32-битного устройства на его текущей версии iOS.](Jailbreaking-with-iOKit-Legacy)
+- [Сохранить встроенные (onboard) SHSH-блобы моей текущей версии iOS.](Saving-onboard-SHSH-blobs-of-current-iOS-version)
+- [Сохранить SHSH-блобы с серверов Cydia. (только 32-битные устройства)](Save-SHSH-blobs-from-Cydia-servers)
+- [Сайдлоад приложений на iOS-устройство в Linux](Sideloading-on-Linux)
+- [Активировать iOS-устройство](Activation)
+- [Хактивировать старый iPhone (активация без действующей SIM-карты)](Hacktivation)
+- [Загрузить SSH-рамдиск (32-битные и 64-битные устройства)](SSH-Ramdisk)
+- [Установить IPA-файлы на iOS-устройство с джейлбрейком](Install-IPA-AppSync)
+- [Установить iOS 6 или 7 на iPod touch 3-го поколения/iPad 1](touch3-ios6)
+- [Установить iOS 7 на iPod touch 4-го поколения](touch4-ios7)
 
 
-## More info about the options
+## Подробнее об опциях
 
-- [Restore/Downgrade](Restore-Downgrade)
-    - [OTA Downgrade](OTA-Downgrade)
+- [Восстановление/даунгрейд](Restore-Downgrade)
+    - [OTA-даунгрейд](OTA-Downgrade)
     - [powdersn0w](powdersn0w)
     - [DRA v6](DRA-v6)
-    - [About Baseband](Baseband-Update)
-    - [About futurerestore](futurerestore)
-- [Jailbreak Device](Jailbreaking)
-- [Sideload IPA](Sideloading-on-Linux)
-- [App Management](App-Management)
-- [App Management -> Install IPA](Install-IPA-AppSync)
-- [Data Management](Data-Management)
-- [Device Management](Device-Management)
-- [Hacktivation](Hacktivation)
-- [SSH Ramdisk](SSH-Ramdisk)
-- [About TrollStore](TrollStore)
+    - [О базбанде](Baseband-Update)
+    - [О futurerestore](futurerestore)
+- [Джейлбрейк устройства](Jailbreaking)
+- [Сайдлоад IPA](Sideloading-on-Linux)
+- [Управление приложениями](App-Management)
+- [Управление приложениями -> Установка IPA](Install-IPA-AppSync)
+- [Управление данными](Data-Management)
+- [Управление устройством](Device-Management)
+- [Хактивация](Hacktivation)
+- [SSH-рамдиск](SSH-Ramdisk)
+- [О TrollStore](TrollStore)

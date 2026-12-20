@@ -1,48 +1,48 @@
-Legacy iOS Kit can be used to restore iPod touch 4th gen devices to iOS 7, a version that these devices did not support.
+iOKit-Legacy можно использовать для восстановления iPod touch 4-го поколения на iOS 7, то есть на версию, которую эти устройства не поддерживали.
 
-This page is for iOS 7 on the iPod touch 4 only. For iPad 1, go to [touch3-ios6](touch3-ios6)
+Эта страница посвящена только iOS 7 на iPod touch 4. Для iPad 1 перейдите на страницу [touch3-ios6](touch3-ios6)
 
-This was previously a tethered upgrade, but is now untethered thanks to [DRA v6](DRA-v6).
+Ранее это было tethered-обновление, но теперь оно untethered благодаря [DRA v6](DRA-v6).
 
-Basically all of device features are now fixed thanks to contributions by [pwnerblu](https://github.com/pwnerblu) and [Peterdobby](https://github.com/Peterdobby/).
+Практически все функции устройства теперь исправлены благодаря вкладу [pwnerblu](https://github.com/pwnerblu) и [Peterdobby](https://github.com/Peterdobby/).
 
-Restoring back to iOS 6.1.6 or any iOS without DRA v6 requires performing the Clear NVRAM procedure in order for the device to boot. This can be done through: **Useful Utilities -> Clear NVRAM**
+Для восстановления обратно на iOS 6.1.6 или любую iOS без DRA v6 необходимо выполнить процедуру Clear NVRAM, чтобы устройство загрузилось. Это можно сделать через: **Useful Utilities -> Clear NVRAM**
 
-## Usage
+## Использование
 
-1. Connect your device to your PC/Mac.
-1. Start the script by running `restore.sh`
-1. Select Restore/Downgrade -> iOS 7
-1. Download/select the target IPSW for iPhone3,3 - iOS 7.
-1. Download/select the base IPSW for iPod4,1 - iOS 6.1.6.
-1. Start the restore.
-1. Enter kDFU/pwnDFU mode when prompted.
-1. When the restore is done, the device should boot to iOS 7.
+1. Подключите ваше устройство к ПК/Mac.
+1. Запустите скрипт, выполнив `restore.sh`
+1. Выберите Restore/Downgrade -> iOS 7
+1. Скачайте/выберите целевой IPSW для iPhone3,3 — iOS 7.
+1. Скачайте/выберите базовый IPSW для iPod4,1 — iOS 6.1.6.
+1. Начните восстановление.
+1. Когда появится запрос, войдите в режим kDFU/pwnDFU.
+1. Когда восстановление завершится, устройство должно загрузиться на iOS 7.
 
-## Tether Boot
+## Tethered-загрузка
 
-If you want to tether boot, the option is still available, but it is now optional due to the untether update.
+Если вы хотите выполнить tethered-загрузку, эта опция по-прежнему доступна, но теперь она необязательна из-за untether-обновления.
 
-1. Connect your device to your PC/Mac.
-1. Start the script by running `restore.sh`
-1. Select Just Boot -> iOS 7
-1. Enter kDFU/pwnDFU mode when prompted.
-1. The device should now boot.
+1. Подключите ваше устройство к ПК/Mac.
+1. Запустите скрипт, выполнив `restore.sh`
+1. Выберите Just Boot -> iOS 7
+1. Когда появится запрос, войдите в режим kDFU/pwnDFU.
+1. Теперь устройство должно загрузиться.
 
-- For the CLI command of this, here: `./restore.sh --just-boot --device=iPod4,1 --build-id=11D257` (11D257 is for 7.1.2)
+- Команда CLI для этого: `./restore.sh --just-boot --device=iPod4,1 --build-id=11D257` (11D257 — это 7.1.2)
 
-## What works
+## Что работает
 
-Here are the device features that work with this upgrade.
+Вот функции устройства, которые работают с этим обновлением.
 
 - Wi-Fi
 - Bluetooth
-- Audio including system sound effects
-- Multitouch
-- Cameras
-- Jailbreak (Cydia, tweaks, IPA installs, etc)
-- Rotation
+- Аудио, включая системные звуковые эффекты
+- Мультитач
+- Камеры
+- Джейлбрейк (Cydia, твики, установка IPA и т. д.)
+- Поворот экрана
 
-## What does not work
+## Что не работает
 
-- Not sure on what remaining issues are at this point, other than the performance being slow
+- Неизвестно, какие проблемы остаются на данный момент, кроме медленной производительности

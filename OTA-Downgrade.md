@@ -1,27 +1,27 @@
-**OTA Downgrade** refers to the process of restoring devices to an "OTA signed" version. These versions are being signed by Apple, making downgrades possible, but it cannot be done through iTunes. Legacy iOS Kit can do this procedure for users as long as they fulfill the requirements.
+**OTA-даунгрейд (OTA Downgrade)** — это процесс восстановления устройств на «подписанную по OTA» версию (OTA signed). Эти версии по-прежнему подписываются Apple, что делает даунгрейд возможным, но выполнить его через iTunes нельзя. iOKit-Legacy может выполнить эту процедуру за пользователей, если они соответствуют требованиям.
 
-The three versions that are "OTA signed" are iOS 6.1.3, 8.4.1, and 10.3.3. However, the versions supported for each device vary, see the table below for details.
+Тремя версиями, «подписанными по OTA», являются iOS 6.1.3, 8.4.1 и 10.3.3. Однако поддерживаемые версии зависят от устройства, подробности см. в таблице ниже.
 
-## Requirements
+## Требования
 
 <table>
     <thead>
         <tr>
-            <th>Target Version</th>
-            <th>Supported Devices</th>
+            <th>Целевая версия</th>
+            <th>Поддерживаемые устройства</th>
         </tr>
     </thead>
     <tbody>
         <tr>
             <td rowspan=4>iOS 10.3.3</td>
-            <td><b>A7 devices:</b></td>
+            <td><b>Устройства A7:</b></td>
         </tr>
         <tr><td>iPhone 5S</td></tr>
         <tr><td>iPad Air 1</td></tr>
-        <tr><td>iPad mini 2 (except iPad4,6)</td></tr>
+        <tr><td>iPad mini 2 (кроме iPad4,6)</td></tr>
         <tr>
             <td rowspan=6>iOS 8.4.1</td>
-            <td><b>32-bit devices:</b></td>
+            <td><b>32-битные устройства:</b></td>
         </tr>
         <tr><td>iPhone 4S</td></tr>
         <tr><td>iPhone 5</td></tr>
@@ -32,10 +32,10 @@ The three versions that are "OTA signed" are iOS 6.1.3, 8.4.1, and 10.3.3. Howev
             <td rowspan=2>iOS 6.1.3</td>
             <td>iPhone 4S</td>
         </tr>
-        <tr><td>iPad 2 (except iPad2,4)</td></tr>
+        <tr><td>iPad 2 (кроме iPad2,4)</td></tr>
     </tbody>
 </table>
 
-## Usage
+## Использование
 
-For usage, go to [Restore 32-bit device](Restore-32-bit-device) or [Restore A7 device to iOS 10.3.3](Restore-A7-device-to-iOS-10.3.3)
+Инструкции по использованию смотрите в [Restore 32-bit device](Restore-32-bit-device) или [Restore A7 device to iOS 10.3.3](Restore-A7-device-to-iOS-10.3.3)
